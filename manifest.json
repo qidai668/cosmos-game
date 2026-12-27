@@ -1,0 +1,24 @@
+{
+  "name": "宇宙升级 · Cosmic Ascension",
+  "short_name": "宇宙升级",
+  "description": "从宇宙大爆炸的一粒星尘开始，吞噬聚合、演化恒星与黑洞的硬核天体物理游戏。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#010206",
+  "theme_color": "#010206",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
