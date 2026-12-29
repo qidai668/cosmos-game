@@ -105,6 +105,7 @@
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(100, 180, 255, 0.16);
     touch-action: none;
   }
+  .tBtn.capture { border-color: rgba(100, 245, 235, 0.58); background: radial-gradient(circle at 35% 30%, rgba(45, 195, 210, 0.3), rgba(10, 22, 42, 0.74)); }
   .tBtn.boost { width: 84px; height: 84px; border-color: rgba(90, 225, 255, 0.6); }
   .tBtn.pressed {
     transform: scale(0.93);
@@ -217,6 +218,10 @@
     }
     #factPanel.mobile-open { display: block; }
     #factText { font-size: 11.5px; line-height: 1.55; }
+    #touchControls { right: calc(12px + var(--sar)); bottom: calc(18px + var(--sab)); }
+    .touchRow { gap: 10px; }
+    .tBtn { width: 62px; height: 62px; font-size: 13px; }
+    .tBtn.boost { width: 74px; height: 74px; }
   }
 
   @media (max-height: 460px) and (orientation: landscape) {
@@ -265,6 +270,10 @@
 
   <div id="touchControls">
     <div class="touchRow">
+      <button class="tBtn capture" id="btnCapture" type="button">
+        <span>捕获</span>
+        <span class="subTxt" id="capSub">引力</span>
+      </button>
       <button class="tBtn" id="btnHarvest" type="button">
         <span>收割</span>
         <span class="subTxt">卫星</span>
@@ -281,7 +290,7 @@
     </div>
   </div>
 
-  <div id="hint">鼠标 控制方向 · 左键 / 空格 引力推进 · E 收割卫星 · F 全屏 · M 静音 · P 暂停</div>
+  <div id="hint">鼠标 控制方向 · 左键/空格 推进 · C/右键 捕获战斗卫星 · E 收割卫星 · F 全屏 · M 静音 · P 暂停</div>
 </div>
 
 <div id="warning"></div>
@@ -293,8 +302,8 @@
   <div class="sub">COSMIC ASCENSION</div>
   <div class="tag">从一粒星尘开始 —— 吞噬 · 聚合 · 点燃 · 坍缩<br>成为宇宙中最庞大的存在</div>
   <button class="btn" id="startBtn">开始 · 宇宙大爆炸</button>
-  <div class="chain">星尘 → 小行星 → 矮行星 → 行星 → 冰巨星 → 气态巨行星 → 褐矮星 → 恒星 → 超巨星 → 超新星 → 黑洞 → 类星体</div>
-  <div class="ctrl" id="menuCtrl">电脑：鼠标控制方向 · 左键/空格推进 · E 收割卫星 · F 全屏<br>手机：任意拖动虚拟摇杆 · 右下角推进与收割 · 建议佩戴耳机</div>
+  <div class="chain">星尘 → 小行星 → 行星 → 气态巨星 → 恒星 → 超巨星 → 超新星 → 黑洞 → 类星体 → 旋涡星系 → 星系团 → 巨引源 → 宇宙网 → 宇宙奇点</div>
+  <div class="ctrl" id="menuCtrl">电脑：鼠标方向 · 左键/空格推进 · C/右键捕获卫星 · E 收割卫星 · F 全屏<br>手机：拖动虚拟摇杆 · 右下角捕获/收割/推进 · 建议佩戴耳机</div>
 </div>
 
 <div id="pause" class="overlay hidden">已暂停<small>按 P 或点击屏幕继续</small></div>
@@ -306,7 +315,7 @@
   <button class="btn" id="restartBtn">重新开始 · 新的宇宙</button>
 </div>
 
-<script src="game.js"></script>
+<script src="game.js?v=2"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
