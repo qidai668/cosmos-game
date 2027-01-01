@@ -46,33 +46,43 @@ function kelvin(T) {
 const G = 250;
 const STAGES = [
   { name: '星尘团', en: 'DUST CLUMP', m: 0, kind: 'rock', rf: 1.0, fact: '大爆炸约 1 亿年后，第一代恒星死亡抛出的重元素凝结成尘埃。微米级颗粒靠静电力与碰撞粘合，开始了一切行星的起点。' },
-  { name: '小行星', en: 'ASTEROID', m: 4.5, kind: 'rock', rf: 1.0, fact: '直径数百米到数百公里的「星子」。此时自身引力仍很弱，外形不规则，像土豆一样翻滚——如灶神星、司琴星。' },
-  { name: '矮行星', en: 'DWARF PLANET', m: 18, kind: 'rock', rf: 1.0, fact: '质量足以让自身引力克服岩石强度，将天体塑造成球形（流体静力平衡），但尚未清空轨道——如谷神星、冥王星。' },
-  { name: '岩质行星', en: 'TERRESTRIAL PLANET', m: 65, kind: 'rock', rf: 1.0, fact: '引力已能清除轨道附近的天体。内部开始分层：铁镍下沉成核，硅酸盐上浮成幔与壳——如火星、水星。' },
-  { name: '类地行星', en: 'EARTH-LIKE WORLD', m: 210, kind: 'rock', rf: 1.0, fact: '约 1 个地球质量。足够的引力留住大气，液态金属外核产生磁场，抵御恒星风——生命可能在此萌芽。' },
-  { name: '超级地球', en: 'SUPER-EARTH', m: 620, kind: 'rock', rf: 1.06, fact: '质量为地球 2–10 倍的岩质行星。太阳系里没有，但在银河系中极为普遍（开普勒望远镜发现了上千颗）。' },
-  { name: '冰巨星', en: 'ICE GIANT', m: 1650, kind: 'gas', rf: 1.48, fact: '约 10 倍地球质量时，核心引力开始俘获周围的氢、氦与水、氨、甲烷冰——如海王星、天王星。' },
-  { name: '气态巨行星', en: 'GAS GIANT', m: 4500, kind: 'gas', rf: 1.85, fact: '失控吸积：引力越强吸气越快，形成巨厚的氢氦包层。有趣的是，质量继续增加时半径几乎不再变大——如木星。' },
-  { name: '褐矮星', en: 'BROWN DWARF', m: 12000, kind: 'bd', rf: 1.72, fact: '超过 13 倍木星质量，核心可短暂进行氘聚变，自身发出暗红光。介于行星与恒星之间的「失败的恒星」。' },
-  { name: '红矮星', en: 'RED DWARF', m: 30000, kind: 'star', rf: 1.75, temp: 3200, fact: '质量达到太阳的 8%，核心温度突破 400 万 K —— 氢核聚变点燃！红矮星是银河系最常见的恒星，寿命可达万亿年。' },
-  { name: '黄矮星', en: 'MAIN SEQUENCE · G', m: 82000, kind: 'star', rf: 2.15, temp: 5800, fact: '类太阳主序星，表面温度约 5800 K。光度 ∝ 质量^3.5：质量越大，燃烧越猛烈，寿命越短。' },
-  { name: '蓝巨星', en: 'BLUE GIANT', m: 220000, kind: 'star', rf: 2.55, temp: 22000, fact: '超过 10 倍太阳质量，表面温度可达 30000 K，光度是太阳的数万倍，寿命只有几百万年。' },
-  { name: '红超巨星', en: 'RED SUPERGIANT', m: 540000, kind: 'star', rf: 3.3, temp: 3500, fact: '核心氢耗尽后外壳急剧膨胀，半径可达太阳的上千倍（如参宿四）。核心正在合成铁——即将迎来剧烈的引力坍缩！' },
+  { name: '小行星', en: 'ASTEROID', m: 6, kind: 'rock', rf: 1.0, fact: '直径数百米到数百公里的「星子」。此时自身引力仍很弱，外形不规则，像土豆一样翻滚——如灶神星、司琴星。' },
+  { name: '矮行星', en: 'DWARF PLANET', m: 28, kind: 'rock', rf: 1.0, fact: '质量足以让自身引力克服岩石强度，将天体塑造成球形（流体静力平衡），但尚未清空轨道——如谷神星、冥王星。' },
+  { name: '岩质行星', en: 'TERRESTRIAL PLANET', m: 120, kind: 'rock', rf: 1.0, fact: '引力已能清除轨道附近的天体。内部开始分层：铁镍下沉成核，硅酸盐上浮成幔与壳——如火星、水星。' },
+  { name: '类地行星', en: 'EARTH-LIKE WORLD', m: 480, kind: 'rock', rf: 1.0, fact: '约 1 个地球质量。足够的引力留住大气，液态金属外核产生磁场，抵御恒星风——生命可能在此萌芽。' },
+  { name: '超级地球', en: 'SUPER-EARTH', m: 1800, kind: 'rock', rf: 1.06, fact: '质量为地球 2–10 倍的岩质行星。太阳系里没有，但在银河系中极为普遍（开普勒望远镜发现了上千颗）。' },
+  { name: '冰巨星', en: 'ICE GIANT', m: 6200, kind: 'gas', rf: 1.48, fact: '约 10 倍地球质量时，核心引力开始俘获周围的氢、氦与水、氨、甲烷冰——如海王星、天王星。' },
+  { name: '气态巨行星', en: 'GAS GIANT', m: 22000, kind: 'gas', rf: 1.85, fact: '失控吸积：引力越强吸气越快，形成巨厚的氢氦包层。有趣的是，质量继续增加时半径几乎不再变大——如木星。' },
+  { name: '褐矮星', en: 'BROWN DWARF', m: 76000, kind: 'bd', rf: 1.72, fact: '超过 13 倍木星质量，核心可短暂进行氘聚变，自身发出暗红光。介于行星与恒星之间的「失败的恒星」。' },
+  { name: '红矮星', en: 'RED DWARF', m: 260000, kind: 'star', rf: 1.75, temp: 3200, fact: '质量达到太阳的 8%，核心温度突破 400 万 K —— 氢核聚变点燃！红矮星是银河系最常见的恒星，寿命可达万亿年。' },
+  { name: '黄矮星', en: 'MAIN SEQUENCE · G', m: 900000, kind: 'star', rf: 2.15, temp: 5800, fact: '类太阳主序星，表面温度约 5800 K。光度 ∝ 质量^3.5：质量越大，燃烧越猛烈，寿命越短。' },
+  { name: '蓝巨星', en: 'BLUE GIANT', m: 3.1e6, kind: 'star', rf: 2.55, temp: 22000, fact: '超过 10 倍太阳质量，表面温度可达 30000 K，光度是太阳的数万倍，寿命只有几百万年。' },
+  { name: '红超巨星', en: 'RED SUPERGIANT', m: 1.05e7, kind: 'star', rf: 3.3, temp: 3500, fact: '核心氢耗尽后外壳急剧膨胀，半径可达太阳的上千倍（如参宿四）。核心正在合成铁——即将迎来剧烈的引力坍缩！' },
 ];
-const SN_MASS = 1.2e6;
+const SN_MASS = 3.2e7;
 const BH_STAGES = [
   { name: '恒星级黑洞', en: 'STELLAR BLACK HOLE', m: 0, fact: '铁核无法再聚变，在不到一秒内坍缩。引力强到连光都无法逃逸，事件视界半径 Rs = 2GM/c²。' },
-  { name: '中等质量黑洞', en: 'INTERMEDIATE BLACK HOLE', m: 3.8e6, fact: '数百至数十万倍太阳质量，由黑洞反复并合而成。靠近视界时，潮汐力会把恒星撕裂成发光的「意大利面」流。' },
-  { name: '超大质量黑洞', en: 'SUPERMASSIVE BLACK HOLE', m: 2.8e7, fact: '潜伏在星系核心的引力巨兽，质量达数百万至数十亿倍太阳质量——如银河系中心的人马座 A*。' },
-  { name: '类星体', en: 'QUASAR', m: 2.2e8, fact: '超大质量黑洞剧烈吸积气体与恒星，双极相对论喷流与吸积盘的亮度可超过整个星系数千倍。' },
-  { name: '旋涡星系', en: 'SPIRAL GALAXY', m: 1.8e9, fact: '你的巨大引力场凝聚起数千亿颗恒星、尘埃与暗物质晕，化作横跨十万光年的璀璨旋涡星系！' },
-  { name: '巨椭圆星系团', en: 'GALAXY CLUSTER', m: 1.6e10, fact: '吞并周边星系形成星系团核心（cD 巨星系），引力牵引着上千个星系与绵延百万光年的炽热星系际气体。' },
-  { name: '超星系团 · 巨引源', en: 'GREAT ATTRACTOR', m: 1.5e11, fact: '如同拉尼亚凯亚超星系团中心的「巨引源」，以千万倍于银河系的引力拉扯着整片宇宙流域。' },
-  { name: '宇宙暗物质网', en: 'COSMIC WEB', m: 1.4e12, fact: '暗物质与重子物质沿纤维丝状网络汇聚，你是宇宙最大尺度的骨架——连接着无数星系团节点的引力主宰。' },
-  { name: '宇宙奇点 · 大反弹', en: 'OMEGA SINGULARITY', m: 1.3e13, fact: '质量突破宇宙临界密度，引发大挤压（Big Crunch）与大反弹！你已超越时间与空间，可继续无尽吞噬。' },
+  { name: '中等质量黑洞', en: 'INTERMEDIATE BLACK HOLE', m: 1.2e8, fact: '数百至数十万倍太阳质量，由黑洞反复并合而成。靠近视界时，潮汐力会把恒星撕裂成发光的「意大利面」流。' },
+  { name: '超大质量黑洞', en: 'SUPERMASSIVE BLACK HOLE', m: 1.1e9, fact: '潜伏在星系核心的引力巨兽，质量达数百万至数十亿倍太阳质量——如银河系中心的人马座 A*。' },
+  { name: '类星体', en: 'QUASAR', m: 1.0e10, fact: '超大质量黑洞剧烈吸积气体与恒星，双极相对论喷流与吸积盘的亮度可超过整个星系数千倍。' },
+  { name: '旋涡星系', en: 'SPIRAL GALAXY', m: 9.5e10, fact: '你的巨大引力场凝聚起数千亿颗恒星、尘埃与暗物质晕，化作横跨十万光年的璀璨旋涡星系！' },
+  { name: '巨椭圆星系团', en: 'GALAXY CLUSTER', m: 9.0e11, fact: '吞并周边星系形成星系团核心（cD 巨星系），引力牵引着上千个星系与绵延百万光年的炽热星系际气体。' },
+  { name: '超星系团 · 巨引源', en: 'GREAT ATTRACTOR', m: 8.5e12, fact: '如同拉尼亚凯亚超星系团中心的「巨引源」，以千万倍于银河系的引力拉扯着整片宇宙流域。' },
+  { name: '宇宙暗物质网', en: 'COSMIC WEB', m: 8.0e13, fact: '暗物质与重子物质沿纤维丝状网络汇聚，你是宇宙最大尺度的骨架——连接着无数星系团节点的引力主宰。' },
+  { name: '宇宙奇点 · 大反弹', en: 'OMEGA SINGULARITY', m: 7.5e14, fact: '质量突破宇宙临界密度，引发大挤压（Big Crunch）与大反弹！你已超越时间与空间，可继续无尽吞噬。' },
 ];
-const NORMAL_TAB = [[1, 1e12], [4.5, 1e16], [18, 1e21], [65, 3e23], [210, 6e24], [620, 3e25], [1650, 1e26], [4500, 1.9e27], [12000, 2.5e28], [30000, 1.6e29], [82000, 2e30], [220000, 2e31], [540000, 4e31], [1.2e6, 5.5e31]];
-const BH_TAB = [[4.8e5, 2e31], [3.8e6, 2e33], [2.8e7, 2e36], [2.2e8, 2e39], [1.8e9, 2e42], [1.6e10, 2e45], [1.5e11, 2e47], [1.4e12, 2e50], [1.3e13, 1.5e53]];
+const NORMAL_TAB = [[1, 1e12], [6, 1e16], [28, 1e21], [120, 3e23], [480, 6e24], [1800, 3e25], [6200, 1e26], [22000, 1.9e27], [76000, 2.5e28], [260000, 1.6e29], [900000, 2e30], [3.1e6, 2e31], [1.05e7, 4e31], [3.2e7, 5.5e31]];
+const BH_TAB = [[1.28e7, 2e31], [1.2e8, 2e33], [1.1e9, 2e36], [1.0e10, 2e39], [9.5e10, 2e42], [9.0e11, 2e45], [8.5e12, 2e47], [8.0e13, 2e50], [7.5e14, 1.5e53]];
+const TRAITS = {
+  ringed: { name: '璀璨星环', icon: '🪐', desc: '凝聚行星环：碎片吸力 +22%，可格挡 1 次致命擦伤', diet: 'ice' },
+  ironCore: { name: '致密铁镍核', icon: '🛡️', desc: '高金属核心：潮汐与碰撞质量损耗 -32%', diet: 'rock' },
+  cryoGlide: { name: '冰壳低阻滑行', icon: '❄️', desc: '挥发冰层推进：移动速度 +18%，能量回复更快', diet: 'ice' },
+  solarFlare: { name: '活跃日冕耀斑', icon: '🔥', desc: '高能辐射脉冲：周期性炙烤附近小天体并剥离碎片', diet: 'lava' },
+  magnetosphere: { name: '强磁层护盾', icon: '🧲', desc: '双极磁场护盾：偏转敌舰激光，战斗卫星上限 +2', diet: 'gas' },
+  deepWell: { name: '深层引力井', icon: '🌀', desc: '曲率增强：引力捕获范围 +22%，冷却 -30%', diet: 'star' },
+  pulsarSpin: { name: '高速自转共振', icon: '⚡', desc: '角动量守恒：卫星开火频率 +35%，逃脱推力更强', diet: 'star' },
+  darkHalo: { name: '暗物质光晕', icon: '🌌', desc: '暗物质包裹：黑洞/星系移速 +20%，免疫弱潮汐撕裂', diet: 'bh' },
+};
 function interpLog(tab, m) {
   const lm = Math.log10(Math.max(m, 1e-9)); let i = 0;
   while (i < tab.length - 2 && lm > Math.log10(tab[i + 1][0])) i++;
@@ -199,9 +209,22 @@ function genBackground() {
     d[i] = col[0] * k + 2; d[i + 1] = col[1] * k + 3; d[i + 2] = col[2] * k + 8; d[i + 3] = 255;
   }
   g.putImageData(id, 0, 0); BG.neb = c;
-  const specs = [{ n: 1800, s: 1024, max: 0.9, gal: 14 }, { n: 520, s: 1024, max: 1.6, gal: 0 }, { n: 110, s: 1024, max: 3.2, gal: 0 }];
+  const specs = [
+    { n: 1800, s: 1024, max: 0.9, gal: 14 },
+    { n: 520, s: 1024, max: 1.6, gal: 0 },
+    { n: 120, s: 1024, max: 3.2, gal: 0 },
+    { n: 260, s: 1024, max: 0.85, gal: 0, dust: true },
+  ];
   BG.layers = specs.map((sp) => {
     const lc = mk(sp.s, sp.s), lg = lc.getContext('2d');
+    if (sp.dust) {
+      for (let i = 0; i < sp.n; i++) {
+        const x = rand(0, sp.s), y = rand(0, sp.s), r = rand(0.6, 1.7);
+        lg.fillStyle = `rgba(195,220,255,${rand(0.14, 0.36)})`;
+        lg.beginPath(); lg.arc(x, y, r, 0, TAU); lg.fill();
+      }
+      return lc;
+    }
     for (let i = 0; i < sp.gal; i++) {
       const x = rand(0, sp.s), y = rand(0, sp.s), r = rand(4, 11);
       lg.save(); lg.translate(x, y); lg.rotate(rand(0, TAU)); lg.scale(1, rand(0.25, 0.6)); lg.globalAlpha = rand(0.25, 0.55);
@@ -234,11 +257,13 @@ function drawBackground(alpha) {
   ctx.fillStyle = '#010206'; ctx.fillRect(0, 0, W, H);
   if (alpha <= 0) return;
   ctx.globalAlpha = alpha;
-  tileDraw(BG.neb, 1500, bgOff.x * 0.015, bgOff.y * 0.015);
+  // Distant nebula drifts gently; layered starfields & foreground dust give unmistakable parallax motion
+  tileDraw(BG.neb, 1500, bgOff.x * 0.08, bgOff.y * 0.08);
   ctx.globalCompositeOperation = 'lighter';
-  tileDraw(BG.layers[0], 1024, bgOff.x * 0.03, bgOff.y * 0.03);
-  tileDraw(BG.layers[1], 1024, bgOff.x * 0.06, bgOff.y * 0.06);
-  tileDraw(BG.layers[2], 1024, bgOff.x * 0.11, bgOff.y * 0.11);
+  tileDraw(BG.layers[0], 1024, bgOff.x * 0.14, bgOff.y * 0.14);
+  tileDraw(BG.layers[1], 1024, bgOff.x * 0.26, bgOff.y * 0.26);
+  tileDraw(BG.layers[2], 1024, bgOff.x * 0.44, bgOff.y * 0.44);
+  if (BG.layers[3]) { ctx.globalAlpha = alpha * 0.72; tileDraw(BG.layers[3], 1024, bgOff.x * 0.76, bgOff.y * 0.76); }
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
 }
 
@@ -385,19 +410,64 @@ function ensureTex(b, sr) {
 
 // ============================================================ game state
 let state = 'menu';
-let bodies = [], frags = [], ships = [], parts = [], rings = [], popups = [], lasers = [], foils = [], satBolts = [], grbs = [], kilonovas = [], whiteHoles = [];
-let player = null, lastStageKey = 0, captureCd = 0, overdriveT = 0, bhFall = null;
+let bodies = [], frags = [], ships = [], parts = [], rings = [], popups = [], lasers = [], foils = [], satBolts = [], grbs = [], kilonovas = [], whiteHoles = [], darkWaves = [];
+let player = null, lastStageKey = 0, captureCd = 0, overdriveT = 0, bhFall = null, tidalBreakup = null;
+let playerTraits = [], diet = { rock: 0, ice: 0, lava: 0, gas: 0, star: 0, bh: 0 }, ringShield = 0, flareCd = 6;
+let playerTrail = [], rocheDuel = null, slingshotCharge = 0, bhWarnCd = 0, universeCycle = 1;
 const cam = { x: 0, y: 0 }; let zoom = 1, shake = 0, flash = 0, timeScale = 1, slowT = 0, shX = 0, shY = 0;
 let gameTime = 0, realTime = 0, playTime = 0, satCountVal = 0, tidalInfo = null, bhPullInfo = null;
 let attractors = [], lights = [];
-const events = { fleet: 28, drop: 88, photoid: 42, foil: 125, meteor: 24, kilonova: 70, grb: 95, whiteHole: 60 };
-const stats = { eaten: 0, maxKg: 0, maxName: '', dodgedDrop: 0, capturedTotal: 0 };
+const events = { fleet: 32, drop: 95, photoid: 48, foil: 145, meteor: 26, kilonova: 78, grb: 105, whiteHole: 95, darkWave: 75 };
+const stats = { eaten: 0, maxKg: 0, maxName: '', dodgedDrop: 0, capturedTotal: 0, slingshots: 0, rocheEscapes: 0 };
 const MAXF = 950, MAXP = 4600;
 const mouse = { x: 0, y: 0, down: false, active: false };
 const joy = { id: null, ox: 0, oy: 0, x: 0, y: 0, dx: 0, dy: 0, mag: 0, active: false };
 let touchBoost = false, boostTouchId = null;
 const keys = {};
 const DEFAULT_L = [-0.6, -0.8, 0.82];
+
+const hasTrait = (id) => playerTraits.indexOf(id) >= 0;
+function recordDiet(b) {
+  if (!b) return;
+  if (b.kind === 'bh') diet.bh += 3;
+  else if (b.kind === 'star' || b.kind === 'ns') diet.star += 2;
+  else if (b.kind === 'gas' || b.kind === 'bd') diet.gas += 2;
+  else if (b.style === 'ice' || b.style === 'ocean') diet.ice += 2;
+  else if (b.style === 'lava') diet.lava += 2;
+  else diet.rock += 1;
+}
+function awardTrait(lvl) {
+  const pool = [];
+  const add = (id, w) => { if (!hasTrait(id)) for (let i = 0; i < w; i++) pool.push(id); };
+  if (lvl >= 2 && lvl <= 8) {
+    add('ringed', 2 + Math.min(4, Math.floor(diet.ice / 2)));
+    add('ironCore', 2 + Math.min(5, Math.floor(diet.rock / 3)));
+    add('cryoGlide', 2 + Math.min(5, Math.floor(diet.ice / 2)));
+  }
+  if (lvl >= 4) {
+    add('magnetosphere', 2 + Math.min(4, Math.floor(diet.gas / 2)));
+    add('solarFlare', 2 + Math.min(5, Math.floor((diet.lava + diet.star) / 2)));
+    add('deepWell', 2 + Math.min(4, Math.floor((diet.gas + diet.star) / 2)));
+  }
+  if (lvl >= 9) add('pulsarSpin', 3 + Math.min(4, Math.floor(diet.star / 2)));
+  if (lvl >= 13) add('darkHalo', 5 + Math.min(4, diet.bh));
+  if (!pool.length) return;
+  const chosen = pick(pool);
+  playerTraits.push(chosen);
+  const tr = TRAITS[chosen];
+  if (chosen === 'ringed' && player) {
+    player.ring = true;
+    if (!player.ringBands) { player.ringBands = []; for (let i = 0; i < 16; i++) player.ringBands.push(Math.random() < 0.15 ? 0.04 : rand(0.18, 0.62)); player.ringCol = '215,230,255'; }
+    ringShield = 1;
+  }
+  updateTraitUI();
+  showWarning(`🧬 特性觉醒 ${tr.icon}「${tr.name}」· ${tr.desc}`, 4.2, '#ffe08a');
+  if (player) addPopup(player.x, player.y - player.R * 2.2, `${tr.icon} 觉醒：${tr.name}`, '#ffe48a', 16);
+}
+function updateTraitUI() {
+  const el = $('traitRow'); if (!el) return;
+  el.innerHTML = playerTraits.map((id) => `<span class="traitPill" title="${TRAITS[id].desc}">${TRAITS[id].icon}${TRAITS[id].name}</span>`).join('');
+}
 
 const viewRadius = () => Math.hypot(W, H) / 2 / zoom;
 const w2sx = (x) => (x - cam.x) * zoom + W / 2 + shX;
@@ -435,7 +505,12 @@ function smokeP(x, y, vx, vy, n, speed, size, rgb, life = 3) {
     addP({ type: 'smoke', x, y, vx: vx + Math.cos(a) * s, vy: vy + Math.sin(a) * s, life: life * rand(0.6, 1), max: life, size: size * rand(0.6, 1.3), grow: size * 0.8, drag: 0.8, rgb });
   }
 }
-function impactFX(x, y, vx, vy, size, ratio, rgb, involvesPlayer) {
+function scaleOf(b) {
+  if (!b) return 0.35;
+  const lvl = b.kind === 'bh' ? 14 + Math.min(b.stage, 6) : b.kind === 'ns' ? 13 : b.stage;
+  return clamp(lvl / 14, 0, 1);
+}
+function impactFX(x, y, vx, vy, size, ratio, rgb, involvesPlayer, scale = 0.45) {
   addP({ type: 'flash', x, y, vx, vy, life: 0.5, max: 0.5, size: size * (3 + ratio * 6), rgb: [255, 230, 200] });
   sparks(x, y, vx, vy, Math.round(25 + ratio * 90), size * rand(3, 7), size * 0.12, 1, 1.4);
   smokeP(x, y, vx, vy, Math.round(8 + ratio * 26), size * 1.6, size * 0.6, rgb.map((c) => c * 0.6), 4);
@@ -444,9 +519,9 @@ function impactFX(x, y, vx, vy, size, ratio, rgb, involvesPlayer) {
   const sp = sndPos(x, y);
   const near = involvesPlayer ? 1 : sp.vol;
   if (near > 0.03) {
-    shake = Math.max(shake, (6 + ratio * 26) * near);
-    if (involvesPlayer) { flash = Math.max(flash, ratio * 0.35); if (ratio > 0.35) { timeScale = 0.35; slowT = 0.45; } }
-    AudioSys.impact(clamp(0.2 + ratio * 0.8 + (involvesPlayer ? 0.1 : 0), 0, 1), sp.pan, involvesPlayer ? 1 : sp.vol);
+    shake = Math.max(shake, (6 + ratio * 24) * near);
+    if (involvesPlayer) { flash = Math.max(flash, ratio * 0.3); if (ratio > 0.35) { timeScale = 0.38; slowT = 0.4; } }
+    AudioSys.impact(clamp(0.2 + ratio * 0.8 + (involvesPlayer ? 0.08 : 0), 0, 1), sp.pan, involvesPlayer ? 1 : sp.vol, scale);
   }
 }
 function spawnFragments(x, y, vx, vy, total, count, speed, dx, dy, spread, rgb, hot, nc = 0.5) {
@@ -477,7 +552,8 @@ function gravity(list, dt, isFrag) {
   const na = attractors.length;
   const p = player;
   const pLvl = playerLevel(p);
-  const pPullScale = p ? (1 + pLvl * 0.14) * (overdriveT > 0 ? 2.1 : 1) * (1 + Math.min(combo, 20) * 0.025) : 1;
+  const traitWell = hasTrait('deepWell') ? 1.22 : 1;
+  const pPullScale = p ? (0.85 + Math.min(pLvl, 18) * 0.09) * traitWell * (overdriveT > 0 ? 1.35 : 1) * (1 + Math.min(combo, 15) * 0.015) : 1;
   for (let k = 0; k < list.length; k++) {
     const b = list[k]; if (b.dead) continue;
     let ax = 0, ay = 0;
@@ -485,29 +561,41 @@ function gravity(list, dt, isFrag) {
       const a = attractors[j]; if (a === b || a.dead) continue;
       if (b.captured && a !== p) continue;
       const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy, s = a.R * 0.5, r2 = d2 + s * s;
+      // Realistic mutual gravity (massive BH isn't dragged by a lighter planet/star!)
       let f = G * a.m / (r2 * Math.sqrt(r2));
-      // Progressive gravity boost so larger stars & black holes noticeably pull surrounding smaller bodies
-      if (a.isPlayer && !b.captured && b.m < a.m * 0.55) {
-        const pullLim = a.R * (a.kind === 'bh' ? 16 : a.kind === 'star' ? 12.5 : 8.5) * (overdriveT > 0 ? 1.45 : 1);
+      if (b.kind === 'bh' && a.kind !== 'bh') f *= 0.08;
+      // Progressive gravity pull — STRICTLY NEVER pulls Black Holes (unless player is a larger BH) or heavier bodies!
+      const canPullByPlayer = a.isPlayer && !b.captured && b.m < a.m * 0.38 && (b.kind !== 'bh' || (a.kind === 'bh' && a.m > b.m * 1.25));
+      if (canPullByPlayer) {
+        const pullLim = a.R * (a.kind === 'bh' ? 12.5 : a.kind === 'star' ? 9.8 : 7.0) * traitWell * (overdriveT > 0 ? 1.18 : 1);
         if (d2 < pullLim * pullLim) {
           const d = Math.sqrt(d2) || 1;
           const t = 1 - d / pullLim;
-          const extra = a.R * (isFrag ? 4.2 : 2.1) * pPullScale * (0.35 + t * t * 2.2) / d;
+          const extra = a.R * (isFrag ? 3.2 : 1.25) * pPullScale * (0.28 + t * t * 1.65) / d;
           ax += dx * extra; ay += dy * extra;
           if (!isFrag) b._pulled = 1;
         }
-      } else if (a.kind === 'bh' && b.m < a.m * 0.85) {
-        const bhLim = a.R * 12;
+      } else if (a.kind === 'bh' && b.m < a.m * 0.92) {
+        // Non-player BH has a clean outer warning zone; strong pull only kicks in closer
+        const bhLim = a.R * (b.isPlayer ? 8.5 : 10.5);
         if (d2 < bhLim * bhLim) {
           const d = Math.sqrt(d2) || 1;
           const t = 1 - d / bhLim;
-          const extra = a.R * (b.isPlayer ? 2.8 : 3.2) * (0.3 + t * t * 3.0) / d;
+          const extra = a.R * (b.isPlayer ? 2.1 : 2.8) * (0.18 + t * t * 2.6) / d;
           ax += dx * extra; ay += dy * extra;
         }
       }
       ax += dx * f; ay += dy * f;
-      if (isFrag && a.kind === 'bh' && d2 < a.R * a.R * 80) {
-        const k2 = Math.min(1, 0.55 * dt); b.vx += (a.vx - b.vx) * k2; b.vy += (a.vy - b.vy) * k2; if (b.hot < 0.95) b.hot = 0.95;
+      if (isFrag && a.kind === 'bh' && d2 < a.R * a.R * 72) {
+        const k2 = Math.min(1, 0.52 * dt); b.vx += (a.vx - b.vx) * k2; b.vy += (a.vy - b.vy) * k2; if (b.hot < 0.95) b.hot = 0.95;
+      }
+    }
+    // During Roche Limit tug-of-war, keep unrelated nearby bodies from barging in and ruining the duel
+    if (!isFrag && rocheDuel && p && !p.dead && b !== p && b !== rocheDuel.host && !b.captured) {
+      const dx = b.x - p.x, dy = b.y - p.y, d2 = dx * dx + dy * dy, safe = p.R * 9;
+      if (d2 < safe * safe) {
+        const d = Math.sqrt(d2) || 1;
+        ax += (dx / d) * p.R * 7; ay += (dy / d) * p.R * 7;
       }
     }
     b.vx += ax * dt; b.vy += ay * dt;
@@ -530,18 +618,32 @@ function resolve(A, B) {
   if ((B.isPlayer || A.isPlayer) && player.invuln > 0 && !(A.isPlayer)) return;
   const involves = A.isPlayer || B.isPlayer;
   const ratio = B.m / A.m;
+  if (A.isPlayer) recordDiet(B);
   if (A.kind === 'bh') {
     if (B.isPlayer) { startBHFall(A); return; }
-    const mv = B.m * 0.95;
+    const mv = B.m * 0.92;
     A.vx = (A.m * A.vx + mv * B.vx) / (A.m + mv); A.vy = (A.m * A.vy + mv * B.vy) / (A.m + mv);
     A.setMass(A.m + mv);
-    addP({ type: 'flash', x: A.x, y: A.y, vx: A.vx, vy: A.vy, life: 0.6, max: 0.6, size: A.R * (2 + ratio * 8), rgb: [255, 200, 150] });
-    addRing(A.x, A.y, A.R * 1.1, A.R * 4, 1, A.R * 0.15, [255, 190, 140]);
-    const sp = sndPos(A.x, A.y); if (sp.vol > 0.05 || involves) AudioSys.impact(clamp(0.3 + ratio, 0, 1), sp.pan, involves ? 0.9 : sp.vol * 0.7);
-    if (A.isPlayer) {
-      if (B.dyson) { A.energy = 100; A.setMass(A.m + B.m * 0.35); addPopup(A.x, A.y - A.R * 1.9, '✦ 吞噬戴森球 · 能量与质量暴涨！', '#ffe680', 16); }
+    const mergedBH = B.kind === 'bh';
+    addP({ type: 'flash', x: A.x, y: A.y, vx: A.vx, vy: A.vy, life: 0.75, max: 0.75, size: A.R * (2.5 + ratio * 9), rgb: mergedBH ? [185, 165, 255] : [255, 200, 150] });
+    addRing(A.x, A.y, A.R * 1.1, A.R * (mergedBH ? 9 : 4.5), mergedBH ? 1.8 : 1.0, A.R * 0.18, mergedBH ? [190, 155, 255] : [255, 190, 140]);
+    if (mergedBH) {
+      // LIGO quadrupole gravitational wave ripples!
+      addRing(A.x, A.y, A.R * 0.9, A.R * 6.5, 2.3, A.R * 0.25, [130, 210, 255]);
+      if (A.isPlayer) { AudioSys.gwChirp(); addPopup(A.x, A.y - A.R * 2.0, `〰 黑洞并合 · 释放引力波！(LIGO Chirp)`, '#c6a4ff', 16); }
+    } else if (A.isPlayer && B.kind === 'star') {
+      A.energy = Math.min(100, A.energy + 25);
+      addPopup(A.x, A.y - A.R * 1.6, '✦ 吞噬恒星 · 吸积盘耀斑！', '#ffd596', 15);
+    } else if (A.isPlayer) {
+      if (B.dyson) { A.energy = 100; A.setMass(A.m + B.m * 0.3); addPopup(A.x, A.y - A.R * 1.9, '✦ 吞噬戴森球 · 能量与质量暴涨！', '#ffe680', 16); }
       else addPopup(A.x, A.y - A.R * 1.5, `吞噬 ${nameOf(B)}`, '#ffd1a0');
     }
+    if (A.isPlayer && A.stage >= 4 && B.stage >= 4 && mergedBH) {
+      // Galaxy collision starburst!
+      sparks(A.x, A.y, A.vx, A.vy, 75, A.R * 7, A.R * 0.2, 0.9, 1.8);
+      addPopup(A.x, A.y - A.R * 2.4, '🌌 星系并合 · 触发恒星诞生的星暴！', '#9ee6ff', 17);
+    }
+    const sp = sndPos(A.x, A.y); if (sp.vol > 0.05 || involves) AudioSys.impact(clamp(0.35 + ratio, 0, 1), sp.pan, involves ? 0.95 : sp.vol * 0.7, scaleOf(A));
     kill(B, A, `坠入了「${nameOf(A)}」的事件视界`);
     return;
   }
@@ -549,20 +651,20 @@ function resolve(A, B) {
     A.vx = (A.m * A.vx + B.m * B.vx) / (A.m + B.m); A.vy = (A.m * A.vy + B.m * B.vy) / (A.m + B.m);
     A.setMass(A.m + B.m);
     sparks(B.x, B.y, A.vx, A.vy, 10, B.R * 4, B.R * 0.3, 0.8, 0.8);
-    if (A.isPlayer) { AudioSys.blip(); }
+    if (A.isPlayer) { AudioSys.blip(combo, scaleOf(A)); }
     kill(B, A); return;
   }
-  const eject = 0.22 + 0.35 * ratio, keep = B.m * (1 - eject);
+  const eject = 0.24 + 0.34 * ratio, keep = B.m * (1 - eject);
   A.vx = (A.m * A.vx + keep * B.vx) / (A.m + keep); A.vy = (A.m * A.vy + keep * B.vy) / (A.m + keep);
   const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d;
   const cx = A.x + nx * A.R, cy = A.y + ny * A.R;
   A.setMass(A.m + keep);
   const vesc = Math.sqrt(2 * G * A.m / A.R);
-  spawnFragments(cx, cy, A.vx, A.vy, B.m * eject, clamp(Math.round(10 + ratio * 40), 10, 45), vesc * 0.95, nx, ny, 1.35, B.rgb, 1);
-  A.hot = Math.min(1, A.hot + ratio * 1.6);
-  impactFX(cx, cy, A.vx, A.vy, B.R, ratio, B.rgb, involves);
+  spawnFragments(cx, cy, A.vx, A.vy, B.m * eject, clamp(Math.round(10 + ratio * 38), 10, 42), vesc * 0.92, nx, ny, 1.35, B.rgb, 1);
+  A.hot = Math.min(1, A.hot + ratio * 1.4);
+  impactFX(cx, cy, A.vx, A.vy, B.R, ratio, B.rgb, involves, scaleOf(A));
   if (A.isPlayer) {
-    if (B.dyson) { A.energy = 100; A.setMass(A.m + B.m * 0.35); addPopup(A.x, A.y - A.R * 1.9, '✦ 吞噬戴森球 · 收获高级文明恒星能！', '#ffe680', 16); }
+    if (B.dyson) { A.energy = 100; A.setMass(A.m + B.m * 0.3); addPopup(A.x, A.y - A.R * 1.9, '✦ 吞噬戴森球 · 收获高级文明恒星能！', '#ffe680', 16); }
     else addPopup(A.x, A.y - A.R * 1.4, `+${(keep / (A.m - keep) * 100).toFixed(0)}% 质量`, '#ffe3a8', 16);
   }
   kill(B, A);
@@ -602,44 +704,227 @@ function eatFrag(a, f) {
   }
 }
 function tidal(dt) {
-  for (const b of bodies) { b._t = 0; b._ta = null; }
+  for (const b of bodies) { b._t = 0; b._ta = null; b._roche = 0; }
   for (const a of attractors) {
     if (a.dead) continue;
-    const k = a.kind === 'bh' ? 6.5 : a.kind === 'star' ? 1.9 : a.kind === 'ns' ? 14 : 2.4;
+    const k = a.kind === 'bh' ? 5.2 : a.kind === 'star' ? 2.1 : a.kind === 'ns' ? 12 : 2.55;
     const roche = a.R * k;
     for (const b of bodies) {
-      if (b === a || b.dead || b.m > a.m * 0.2) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, lim = roche + b.R;
-      if (dx > lim || dx < -lim || dy > lim || dy < -lim) continue;
-      const d = Math.sqrt(dx * dx + dy * dy); if (d >= lim) continue;
-      const inten = lim / Math.max(d, 1e-6);
-      if (inten > b._t) { b._t = inten; b._ta = a; }
+      if (b === a || b.dead || b.m > a.m * 0.25) continue;
+      if (b.captured && a.isPlayer) continue;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const outer = b.isPlayer && a.kind !== 'bh' ? roche * 1.95 + b.R : roche + b.R;
+      if (dx > outer || dx < -outer || dy > outer || dy < -outer) continue;
+      const d = Math.sqrt(dx * dx + dy * dy); if (d >= outer) continue;
+      const inten = (roche + b.R) / Math.max(d, 1e-6);
+      if (inten > b._t) { b._t = inten; b._ta = a; b._roche = roche; }
     }
   }
   tidalInfo = null;
+  const prevDuel = rocheDuel;
+  rocheDuel = null;
   for (const b of bodies) {
     if (b.dead) continue;
     if (b._t > 0) {
       const a = b._ta; b.stressAng = Math.atan2(a.y - b.y, a.x - b.x);
-      if (b.isPlayer) playerTidal(b, a, dt);
-      else { b.stress += dt * 0.75 * b._t; if (b.stress >= 1) disrupt(b, a); }
-    } else if (b.stress > 0) b.stress = Math.max(0, b.stress - dt * 0.5);
+      if (b.isPlayer) playerTidal(b, a, b._roche, dt);
+      else if (b._t >= 1) { b.stress += dt * 0.72 * b._t; if (b.stress >= 1) disrupt(b, a); }
+    } else if (b.stress > 0) b.stress = Math.max(0, b.stress - dt * 0.55);
+  }
+  // Reward clean escape from a Roche Limit tug-of-war!
+  if (prevDuel && !rocheDuel && state === 'play' && player && !player.dead && !prevDuel.host.dead) {
+    const d = Math.hypot(player.x - prevDuel.host.x, player.y - prevDuel.host.y);
+    if (d > prevDuel.roche * 1.85) {
+      stats.rocheEscapes++;
+      player.energy = Math.min(100, player.energy + 35);
+      player.invuln = Math.max(player.invuln, 1.8);
+      addPopup(player.x, player.y - player.R * 2, '✨ 成功挣脱洛希极限！(+35% 能量)', '#8cffd8', 16);
+      AudioSys.levelUp();
+    }
   }
 }
-function playerTidal(p, a, dt) {
+function rocheCounterPush() {
+  const p = player; if (!p || p.dead || state !== 'play') return false;
+  const host = (rocheDuel && rocheDuel.host) || (bhPullInfo && bhPullInfo.bh);
+  if (!host || host.dead) return false;
+  const dx = p.x - host.x, dy = p.y - host.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  // Use captured satellites to ram-push the giant host away!
+  const mySats = bodies.filter((b) => b.captured && !b.dead);
+  const satBoost = mySats.length > 0;
+  if (satBoost) {
+    const ram = mySats[0];
+    ram.captured = false; ram.sat = false; ram.dead = true;
+    const kick = p.R * (hasTrait('pulsarSpin') ? 10.5 : 8.2);
+    p.vx += ux * kick; p.vy += uy * kick;
+    host.vx -= ux * kick * 0.45; host.vy -= uy * kick * 0.45;
+    p.stress = Math.max(0, p.stress - 0.45);
+    addRing(host.x + ux * host.R, host.y + uy * host.R, ram.R, host.R * 3.2, 1.1, ram.R * 0.45, [110, 245, 255]);
+    sparks(host.x + ux * host.R, host.y + uy * host.R, -ux * kick, -uy * kick, 36, ram.R * 6, ram.R * 0.25, 1, 1.1);
+    AudioSys.impact(0.65, 0, 0.85, scaleOf(p));
+    showWarning('🛰️ 卫星舍身撞击推开巨星 · 动量反推脱离！', 2.2, '#7ff8ff');
+    addPopup(p.x, p.y - p.R * 2, '卫星撞击反推！', '#7ff8ff', 16);
+    return true;
+  }
+  // Emergency crust/plasma ejection recoil even without satellites!
+  if (p.m > 2) {
+    const shed = p.m * 0.03; p.setMass(p.m - shed);
+    const kick = p.R * 6.0;
+    p.vx += ux * kick; p.vy += uy * kick;
+    p.stress = Math.max(0, p.stress - 0.28);
+    spawnFragments(p.x - ux * p.R, p.y - uy * p.R, p.vx - ux * kick * 1.4, p.vy - uy * kick * 1.4, shed, 10, p.R * 3, -ux, -uy, 0.5, p.rgb, 1, 0.6);
+    AudioSys.warp(0.5);
+    showWarning('💨 紧急抛射外壳反推（质量 -3%）！', 1.6, '#ffd88a');
+    return true;
+  }
+  return false;
+}
+function playerTidal(p, a, roche, dt) {
   if (p.invuln > 0) return;
+  if (a.kind === 'bh') return; // Black hole has its own Slingshot & Event Horizon sequence!
+  const resist = (hasTrait('ironCore') ? 0.68 : 1) * (hasTrait('darkHalo') ? 0.55 : 1);
+  rocheDuel = { host: a, roche, inside: p._t >= 1, inten: p._t };
+  if (p._t < 1) {
+    // Tug-of-war zone BEFORE crossing Roche Limit — tense, playable, interactive!
+    p.stress = Math.min(0.42, p.stress + dt * 0.25 * resist);
+    // Automatic satellite ram assistance if player has satellites and gets very close
+    if (p._t > 0.78) {
+      const sat = bodies.find((b) => b.captured && !b.dead && (!b._ramCd || b._ramCd < realTime));
+      if (sat) {
+        sat._ramCd = realTime + 2.4;
+        const dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy) || 1;
+        a.vx -= (dx / d) * p.R * 1.8; a.vy -= (dy / d) * p.R * 1.8;
+        p.vx += (dx / d) * p.R * 2.2; p.vy += (dy / d) * p.R * 2.2;
+        addRing(a.x + (dx / d) * a.R, a.y + (dy / d) * a.R, sat.R, a.R * 2.2, 0.7, sat.R * 0.35, [110, 245, 255]);
+        addPopup(sat.x, sat.y, '🛰️ 卫星撞击顶开主星！', '#8cf5ff', 13);
+      }
+    }
+    return;
+  }
+  // Inside Roche Limit — active tidal shredding!
   tidalInfo = a;
-  p.stress = Math.min(0.55, p.stress + dt);
-  const lost = p.m * 0.07 * p._t * dt; p.setMass(p.m - lost);
+  p.stress = Math.min(1.05, p.stress + dt * 0.42 * p._t * resist);
+  const lost = p.m * 0.045 * p._t * resist * dt; p.setMass(p.m - lost);
   p.tidalAcc = (p.tidalAcc || 0) + lost;
-  if (p.tidalAcc > p.m * 0.006) {
+  if (p.tidalAcc > p.m * 0.008) {
     const ux = Math.cos(p.stressAng), uy = Math.sin(p.stressAng), each = p.tidalAcc / 2;
     for (const s of [1, -1]) {
       const fx = p.x + ux * s * p.R * 1.1, fy = p.y + uy * s * p.R * 1.1;
-      if (frags.length < MAXF) frags.push(new Body(each, fx, fy, p.vx + ux * s * p.R * 0.6 - uy * p.R * 0.3, p.vy + uy * s * p.R * 0.6 + ux * p.R * 0.3, { frag: true, rgb: p.rgb.slice(), hot: 0.8, nc: 0.8, life: 60 }));
+      if (frags.length < MAXF) frags.push(new Body(each, fx, fy, p.vx + ux * s * p.R * 0.6 - uy * p.R * 0.3, p.vy + uy * s * p.R * 0.6 + ux * p.R * 0.3, { frag: true, rgb: p.rgb.slice(), hot: 0.85, nc: 0.8, life: 60 }));
     }
     p.tidalAcc = 0;
   }
+  // If tidal stress hits 100%, trigger the full authentic Tidal Disruption Event!
+  if (p.stress >= 1.0) startTidalBreakup(a);
+}
+function startTidalBreakup(host) {
+  if (state !== 'play') return;
+  const p = player; state = 'tidalBreakup';
+  AudioSys.setTear(0); AudioSys.supernova(0.65);
+  const dx = p.x - host.x, dy = p.y - host.y, ang = Math.atan2(dy, dx), dist = Math.max(Math.hypot(dx, dy), host.R * 1.5);
+  const chunks = [];
+  const isGas = p.kind === 'gas' || p.kind === 'bd', isStar = p.kind === 'star';
+  const count = isStar ? 95 : isGas ? 85 : 58;
+  for (let i = 0; i < count; i++) {
+    const s = (i / (count - 1)) * 2 - 1;
+    chunks.push({
+      s, rOff: rand(-0.35, 0.35), size: rand(0.06, 0.24) * (1 - Math.abs(s) * 0.45),
+      col: isStar ? p.rgb.slice() : isGas ? (Math.abs(s) < 0.25 ? [210, 180, 150] : p.rgb.slice()) : (Math.random() < 0.35 ? [255, 130, 50] : p.rgb.slice()),
+      angOff: s * 0.14, speedMul: 1 + s * 0.42, hot: isStar ? 1 : rand(0.4, 1),
+    });
+  }
+  tidalBreakup = {
+    host, t: 0, dur: 5.2, ang, dist0: dist, pR: p.R, pKind: p.kind, pStyle: p.style,
+    pRgb: p.rgb.slice(), hostName: nameOf(host), pName: nameOf(p), chunks, phaseIdx: -1,
+  };
+  document.getElementById('hud').classList.add('hidden');
+  warnEl.classList.remove('show');
+}
+function updateTidalBreakup(dt) {
+  const tb = tidalBreakup; if (!tb) return;
+  tb.t += dt;
+  const host = tb.host;
+  tb.ang += dt * (0.9 + tb.t * 0.35);
+  cam.x = lerp(cam.x, host.x + Math.cos(tb.ang) * tb.dist0 * 0.45, Math.min(1, dt * 3));
+  cam.y = lerp(cam.y, host.y + Math.sin(tb.ang) * tb.dist0 * 0.45, Math.min(1, dt * 3));
+  const tz = MINWH * 0.11 / Math.max(host.R, tb.pR * 2);
+  zoom = lerp(zoom, tz, Math.min(1, dt * 1.8));
+  shake = Math.max(shake, tb.t < 3.0 ? 8 * (1 - tb.t / 3.5) : 0);
+  const isStar = tb.pKind === 'star', isGas = tb.pKind === 'gas' || tb.pKind === 'bd';
+  const caps = isStar ? [
+    [0.05, '洛希瓣溢出 · ROCHE LOBE OVERFLOW', '恒星外层等离子体冲破拉格朗日 L1 点，如炽热桥梁倾泻向主星'],
+    [1.8, '潮汐瓦解耀斑 · TIDAL DISRUPTION EVENT', '整颗恒星被拉扯成螺旋炽热吸积流，亮度瞬间暴增数亿倍'],
+    [3.5, '化作吸积盘余烬', `你的物质最终融入了「${tb.hostName}」的炽热吸积盘`],
+  ] : isGas ? [
+    [0.05, '大气剥离 · ATMOSPHERIC STRIPPING', '气态氢氦包层在强大潮汐力下被率先剥离，形成双极气尾'],
+    [1.8, '致密岩核暴露与解体', '失去外层包裹的高压金属氢与岩核在潮汐剪切力下崩解'],
+    [3.5, '星环诞生', `你的星体碎片沿轨道铺展，成为环绕「${tb.hostName}」的壮丽行星环`],
+  ] : [
+    [0.05, '超越刚体洛希极限 · CRUSTAL FRACTURE', '潮汐引力差超过岩石自身引力与抗拉强度，地壳裂开岩浆裂谷'],
+    [1.8, '苏梅克-列维式碎片珍珠链', '星球沿引力梯度彻底解体，碎裂成一长串炽热翻滚的碎片带'],
+    [3.5, '土星环的诞生原理', `碎片在轨道差速旋转中逐渐铺开，化作环绕「${tb.hostName}」的永恒行星环`],
+  ];
+  let pi = -1; for (let i = 0; i < caps.length; i++) if (tb.t >= caps[i][0]) pi = i;
+  const el = $('introText');
+  if (pi !== tb.phaseIdx) {
+    tb.phaseIdx = pi; el.classList.remove('show');
+    if (pi >= 0) setTimeout(() => { el.querySelector('.i1').textContent = caps[pi][1]; el.querySelector('.i2').textContent = caps[pi][2]; el.classList.add('show'); }, 80);
+  }
+  if (tb.t >= tb.dur) {
+    el.classList.remove('show');
+    const reason = `坠入「${tb.hostName}」的洛希极限 —— 被真实潮汐力瓦解为行星环碎片`;
+    tidalBreakup = null;
+    finishBHFall(reason);
+  }
+}
+function drawTidalBreakup(t) {
+  const tb = tidalBreakup; if (!tb) return;
+  drawBackground(1);
+  const host = tb.host;
+  const hx = w2sx(host.x), hy = w2sy(host.y), hr = host.R * zoom;
+  // Draw host celestial body
+  if (host.kind === 'star') drawStar(host, hx, hy, hr, t);
+  else if (host.kind === 'ns') drawPulsar(host, hx, hy, hr, t);
+  else drawPlanet(host, hx, hy, hr);
+  // Draw glowing Roche Limit circle
+  ctx.save(); ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(255,155,85,0.45)'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(hx, hy, tb.dist0 * zoom * 1.15, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  // Stage 1: fracturing planet/star core fades out as Stage 2/3 tidal stream spreads into a ring!
+  const p1 = smooth(0, 1.8, tb.t), p2 = smooth(1.3, 4.5, tb.t);
+  const px = hx + Math.cos(tb.ang) * tb.dist0 * zoom * (1 - p2 * 0.25);
+  const py = hy + Math.sin(tb.ang) * tb.dist0 * zoom * (1 - p2 * 0.25);
+  const pr = tb.pR * zoom;
+  if (p1 < 0.92 && player) {
+    ctx.save(); ctx.globalAlpha = 1 - p1;
+    player.stress = 0.6 + p1 * 2.2; player.stressAng = Math.atan2(hy - py, hx - px);
+    if (tb.pKind === 'star') drawStar(player, px, py, pr * (1 - p1 * 0.35), t);
+    else drawPlanet(player, px, py, pr * (1 - p1 * 0.35));
+    // Glowing magma fracture cracks across rocky planet
+    if (tb.pKind === 'rock') {
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,130,45,${p1})`; ctx.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        const a = i * TAU / 6 + tb.ang;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(a) * pr * 1.1, py + Math.sin(a) * pr * 1.1); ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.restore();
+  }
+  // Stage 2 & 3: Tidal pearl-string chunks spreading along differential Keplerian orbits into a ring!
+  ctx.save();
+  for (const ch of tb.chunks) {
+    const spreadAng = tb.ang + ch.angOff * (1 + p2 * 18 * ch.speedMul) + ch.s * p2 * 2.6;
+    const rad = tb.dist0 * zoom * (1 + ch.rOff * 0.14 * (1 + p2 * 1.2) - p2 * 0.18 + ch.s * 0.08 * p2);
+    const cx = hx + Math.cos(spreadAng) * rad, cy = hy + Math.sin(spreadAng) * rad;
+    const cr = Math.max(1.2, pr * ch.size * (1 - p2 * 0.25));
+    ctx.globalCompositeOperation = 'lighter';
+    const gs = cr * (3.5 + ch.hot * 3.5);
+    ctx.globalAlpha = 0.5 + 0.45 * ch.hot;
+    ctx.drawImage(heatSpr(clamp(ch.hot * (1 - p2 * 0.35), 0.1, 1)), cx - gs / 2, cy - gs / 2, gs, gs);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.92;
+    ctx.fillStyle = rgbs(ch.col);
+    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, TAU); ctx.fill();
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
 }
 function disrupt(b, a) {
   const P = player ? player.m : b.m;
@@ -660,12 +945,14 @@ function disrupt(b, a) {
   b.dead = true;
 }
 let satTimer = 0;
-function maxCapturedSats() { return clamp(6 + Math.floor(playerLevel(player) / 3), 6, 12); }
+function maxCapturedSats() { return clamp(6 + Math.floor(playerLevel(player) / 3) + (hasTrait('magnetosphere') ? 2 : 0), 6, 14); }
 function captureSatellites() {
   const p = player; if (!p || p.dead || state !== 'play') return;
+  // If in Roche Limit tug-of-war or Black Hole suction danger, trigger emergency Satellite Ram-Push!
+  if ((rocheDuel || bhPullInfo) && rocheCounterPush()) return;
   if (captureCd > 0) { showWarning(`引力捕获充能中 (${captureCd.toFixed(1)}s)`, 0.8, '#8fd8ff'); return; }
-  captureCd = 2.2;
-  const capR = p.R * 12.5;
+  captureCd = hasTrait('deepWell') ? 1.55 : 2.2;
+  const capR = p.R * (hasTrait('deepWell') ? 15.2 : 12.5);
   addRing(p.x, p.y, p.R * 1.1, capR * 1.4, 0.85, p.R * 0.16, [90, 235, 255]);
   addRing(p.x, p.y, p.R * 0.9, capR * 0.95, 1.0, p.R * 0.1, [160, 255, 220]);
   AudioSys.capture();
@@ -732,7 +1019,7 @@ function satellites(dt) {
         // Combat: satellite fires kinetic/plasma bolts at nearby enemies & threats!
         b.fireCd -= dt;
         if (b.fireCd <= 0) {
-          b.fireCd = rand(1.1, 1.8);
+          b.fireCd = rand(1.1, 1.8) * (hasTrait('pulsarSpin') ? 0.65 : 1);
           fireSatWeapon(b, p);
         }
       }
@@ -835,53 +1122,66 @@ function updateSatBolts(dt) {
 }
 
 // ============================================================ spawning
+function countActiveBHs() { let c = 0; for (const b of bodies) if (!b.dead && !b.isPlayer && b.kind === 'bh') c++; return c; }
 function spawnBody(vr, near) {
   const p = player, P = p.m, lvl = playerLevel(p);
   const sp = Math.hypot(p.vx, p.vy);
   const a = (sp > p.R * 0.5 && Math.random() < 0.62) ? Math.atan2(p.vy, p.vx) + rand(-1.25, 1.25) : rand(0, TAU);
-  const dist = near ? rand(vr * 0.42, vr * 2.3) : rand(vr * 1.05, vr * 2.25);
+  const dist = near ? rand(vr * 0.45, vr * 2.3) : rand(vr * 1.12, vr * 2.3);
   const x = p.x + Math.cos(a) * dist, y = p.y + Math.sin(a) * dist;
   const r = Math.random(); let lr;
   if (lvl >= 9) {
-    // Richer, meatier prey from Red Dwarf onward so growth never stalls!
-    if (r < 0.48) lr = rand(-1.55, -0.55); else if (r < 0.84) lr = rand(-0.55, -0.05); else lr = rand(0.06, 0.72);
+    if (r < 0.54) lr = rand(-1.65, -0.68); else if (r < 0.86) lr = rand(-0.68, -0.14); else lr = rand(0.08, 0.65);
   } else {
-    if (r < 0.58) lr = rand(-2.0, -0.65); else if (r < 0.85) lr = rand(-0.65, -0.08); else lr = rand(0.08, 0.75);
+    if (r < 0.60) lr = rand(-2.0, -0.72); else if (r < 0.86) lr = rand(-0.72, -0.14); else lr = rand(0.08, 0.68);
   }
   let m = P * Math.pow(10, lr); const o = {};
-  // Rogue black holes of varying sizes appear more often as you approach & enter BH era!
-  const bhChance = lvl >= 13 ? 0.20 : lvl >= 11 ? 0.14 : lvl >= 9 ? 0.09 : lvl >= 6 ? 0.045 : 0;
-  if (bhChance > 0 && Math.random() < bhChance) {
+  // Strict cap on rogue Black Holes so Brown Dwarf / Star era is never flooded!
+  const curBH = countActiveBHs();
+  const maxBH = lvl >= 13 ? 4 : lvl >= 11 ? 2 : lvl >= 8 ? 1 : 0;
+  const bhChance = lvl >= 13 ? 0.14 : lvl >= 11 ? 0.045 : lvl >= 8 ? 0.025 : 0;
+  if (!near && curBH < maxBH && bhChance > 0 && Math.random() < bhChance) {
     o.kind = 'bh';
-    if (lvl >= 13) m = P * (Math.random() < 0.58 ? rand(0.18, 0.85) : rand(1.3, 3.6));
-    else m = P * (Math.random() < 0.35 ? rand(0.4, 0.9) : rand(1.4, 4.2));
-  } else if (lvl >= 7 && Math.random() < 0.06) {
-    o.kind = 'ns'; m = P * rand(0.7, 2.2);
+    if (lvl >= 13) m = P * (Math.random() < 0.62 ? rand(0.22, 0.82) : rand(1.35, 3.2));
+    else m = Math.max(P * rand(1.8, 3.6), 9e5); // Always heavier than pre-BH player (real physics!)
+  } else if (lvl >= 7 && Math.random() < 0.045) {
+    o.kind = 'ns'; m = P * rand(0.7, 1.8);
   }
-  if (m >= SN_MASS && !o.kind) { o.kind = 'bh'; }
-  if (near && m > P * 0.9) { m = P * rand(0.08, 0.55); if (m < SN_MASS) delete o.kind; }
-  // Occasional Dyson Sphere star in star era!
+  // Pre-BH era: keep giant stars as Red Supergiants instead of accidentally turning them into extra BHs!
+  if (m >= SN_MASS && !o.kind) {
+    if (lvl >= 13 && curBH < maxBH) o.kind = 'bh';
+    else m = Math.min(m, SN_MASS * 0.92);
+  }
+  if (near && m > P * 0.85) { m = P * rand(0.08, 0.5); delete o.kind; }
   if (!o.kind && lvl >= 8 && lvl <= 14 && stageOf(m) >= 9 && Math.random() < 0.12) o.dyson = true;
-  const spd = p.R * rand(0.1, 0.85), va = rand(0, TAU);
-  let vx = p.vx * 0.28 + Math.cos(va) * spd, vy = p.vy * 0.28 + Math.sin(va) * spd;
-  if (m > P && Math.random() < 0.45) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy); vx = dx / d * p.R * 0.65; vy = dy / d * p.R * 0.65; }
+  const spd = p.R * rand(0.1, 0.8), va = rand(0, TAU);
+  let vx = p.vx * 0.25 + Math.cos(va) * spd, vy = p.vy * 0.25 + Math.sin(va) * spd;
+  if (m > P && o.kind !== 'bh' && Math.random() < 0.35) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy); vx = dx / d * p.R * 0.55; vy = dy / d * p.R * 0.55; }
   const b = new Body(m, x, y, vx, vy, o); bodies.push(b);
-  if ((b.kind === 'star' && Math.random() < 0.8) || (b.kind === 'gas' && Math.random() < 0.55) || (b.kind === 'bh' && Math.random() < 0.55) || (b.kind === 'rock' && b.stage >= 3 && Math.random() < 0.3)) spawnSystem(b);
+  if (b.kind === 'bh' && lvl < 13 && bhWarnCd <= 0) {
+    bhWarnCd = 18;
+    showWarning('⚠ 远方深空探测到流浪黑洞 · 切勿贸然驶入紫色视界区', 3.6, '#c48eff');
+  }
+  if ((b.kind === 'star' && Math.random() < 0.78) || (b.kind === 'gas' && Math.random() < 0.52) || (b.kind === 'bh' && Math.random() < 0.5) || (b.kind === 'rock' && b.stage >= 3 && Math.random() < 0.28)) spawnSystem(b);
   return b;
 }
 function spawnSystem(h) {
-  const n = randi(2, h.kind === 'star' ? 6 : h.kind === 'bh' ? 5 : 3);
+  const n = randi(2, h.kind === 'star' ? 5 : h.kind === 'bh' ? 4 : 3);
   let d = h.R * (h.kind === 'bh' ? 6.5 : rand(3.0, 4.0));
   const dir = Math.random() < 0.85 ? 1 : -1;
+  const pLvl = playerLevel(player);
   for (let i = 0; i < n; i++) {
-    const m = h.m * Math.pow(10, rand(-2.5, -1.0)), a = rand(0, TAU), v = Math.sqrt(G * h.m / d) * rand(0.97, 1.03);
-    const b = new Body(m, h.x + Math.cos(a) * d, h.y + Math.sin(a) * d, h.vx - Math.sin(a) * v * dir, h.vy + Math.cos(a) * v * dir, m >= SN_MASS ? { kind: 'bh' } : {});
-    bodies.push(b); d = d * rand(1.35, 1.75) + b.R * 2.8;
+    let m = h.m * Math.pow(10, rand(-2.6, -1.1));
+    const asBH = m >= SN_MASS && pLvl >= 13 && countActiveBHs() < 4;
+    if (m >= SN_MASS && !asBH) m = SN_MASS * 0.85;
+    const a = rand(0, TAU), v = Math.sqrt(G * h.m / d) * rand(0.97, 1.03);
+    const b = new Body(m, h.x + Math.cos(a) * d, h.y + Math.sin(a) * d, h.vx - Math.sin(a) * v * dir, h.vy + Math.cos(a) * v * dir, asBH ? { kind: 'bh' } : {});
+    bodies.push(b); d = d * rand(1.38, 1.75) + b.R * 2.8;
   }
 }
 function spawnEnergy(vr, near) {
   const p = player, a = rand(0, TAU), dist = near ? rand(vr * 0.15, vr * 2.3) : rand(vr * 1.02, vr * 2.3);
-  const f = new Body(p.m * rand(0.006, 0.018), p.x + Math.cos(a) * dist, p.y + Math.sin(a) * dist, rand(-1, 1) * p.R * 0.2, rand(-1, 1) * p.R * 0.2, { frag: true, energy: true, rgb: [120, 220, 255], life: 1e9 });
+  const f = new Body(p.m * rand(0.004, 0.012), p.x + Math.cos(a) * dist, p.y + Math.sin(a) * dist, rand(-1, 1) * p.R * 0.2, rand(-1, 1) * p.R * 0.2, { frag: true, energy: true, rgb: [120, 220, 255], life: 1e9 });
   frags.push(f);
 }
 function spawnUpdate() {
@@ -894,8 +1194,8 @@ function spawnUpdate() {
     if (!b.sat && !b.captured && dx * dx + dy * dy > lim2) { b.dead = true; continue; }
     nb++;
   }
-  const wantBodies = lvl >= 13 ? 98 : lvl >= 9 ? 86 : 62;
-  const wantEnergy = lvl >= 9 ? 100 : 75;
+  const wantBodies = lvl >= 13 ? 92 : lvl >= 9 ? 82 : 60;
+  const wantEnergy = lvl >= 9 ? 90 : 72;
   if (state === 'play') { let t = 0; while (nb < wantBodies && t < 4) { spawnBody(vr, false); nb++; t++; } }
   let ne = 0; for (const f of frags) if (f.energy && !f.dead) ne++;
   let t2 = 0; while (ne < wantEnergy && t2 < 5 && frags.length < MAXF) { spawnEnergy(vr, false); ne++; t2++; }
@@ -903,13 +1203,13 @@ function spawnUpdate() {
 function updateFrags(dt) {
   const p = player, alive = p && !p.dead, vr = viewRadius(), lim2 = vr * vr * 12.25;
   const lvl = playerLevel(p);
-  const pullMul = (1 + lvl * 0.12) * (overdriveT > 0 ? 1.8 : 1);
+  const pullMul = (1 + Math.min(lvl, 16) * 0.08) * (hasTrait('ringed') ? 1.22 : 1) * (hasTrait('deepWell') ? 1.18 : 1) * (overdriveT > 0 ? 1.28 : 1);
   for (const f of frags) {
     if (f.dead) continue;
     f.life -= dt; if (f.nc > 0) f.nc -= dt; if (f.hot > 0) f.hot *= Math.exp(-0.45 * dt);
     if (alive && f.nc <= 0) {
-      const dx = p.x - f.x, dy = p.y - f.y, d2 = dx * dx + dy * dy, lim = p.R * 7.5 * pullMul;
-      if (d2 < lim * lim) { const d = Math.sqrt(d2) || 1, k = p.R * 3.4 * pullMul * (1 - d / lim) * dt / d; f.vx += dx * k; f.vy += dy * k; }
+      const dx = p.x - f.x, dy = p.y - f.y, d2 = dx * dx + dy * dy, lim = p.R * 6.5 * pullMul;
+      if (d2 < lim * lim) { const d = Math.sqrt(d2) || 1, k = p.R * 2.8 * pullMul * (1 - d / lim) * dt / d; f.vx += dx * k; f.vy += dy * k; }
     }
     if (f.life <= 0) f.dead = true;
     else if (p) { const dx = f.x - p.x, dy = f.y - p.y; if (dx * dx + dy * dy > lim2) f.dead = true; }
@@ -1007,9 +1307,16 @@ function startGRB() {
 function spawnWhiteHole() {
   const p = player, vr = viewRadius(), a = rand(0, TAU);
   const x = p.x + Math.cos(a) * vr * 0.95, y = p.y + Math.sin(a) * vr * 0.95;
-  whiteHoles.push({ x, y, r: p.R * 0.95, t: 0, life: 28, emitT: 0 });
-  showWarning('✦ 时空异常 · 附近出现「白洞喷发」，吞噬可获引力过载！', 4.2, '#b8f4ff');
+  whiteHoles.push({ x, y, r: p.R * 0.95, t: 0, life: 24, emitT: 0 });
+  showWarning('✦ 时空异常 · 附近出现「白洞喷发」，吞噬可获 5 秒引力过载', 4.0, '#b8f4ff');
   AudioSys.levelUp();
+}
+function startDarkEnergyWave() {
+  const p = player, vr = viewRadius(), a = rand(0, TAU);
+  const x = p.x + Math.cos(a) * vr * 1.1, y = p.y + Math.sin(a) * vr * 1.1;
+  darkWaves.push({ x, y, r: p.R * 1.5, maxR: vr * 1.75, speed: p.R * 2.4, t: 0, life: 14 });
+  showWarning('🌌 暗能量真空膨胀波 · 贴近边缘可借势加速！', 3.6, '#c699ff');
+  AudioSys.warp(0.5);
 }
 function photoidStrike() {
   const p = player, vr = viewRadius();
@@ -1030,14 +1337,15 @@ function startFoil() {
 function updateEvents(dt) {
   const p = player; if (!p || p.dead) return;
   const st = playerLevel(p);
-  events.fleet -= dt; if (events.fleet <= 0) { if (st >= 2 && st < 14) spawnFleet(); events.fleet = rand(42, 72); }
-  events.meteor -= dt; if (events.meteor <= 0) { if (st >= 1) startMeteorStorm(); events.meteor = rand(38, 65); }
-  events.whiteHole -= dt; if (events.whiteHole <= 0) { if (st >= 3) spawnWhiteHole(); events.whiteHole = rand(75, 115); }
-  events.kilonova -= dt; if (events.kilonova <= 0) { if (st >= 5) startKilonova(); events.kilonova = rand(75, 120); }
-  events.drop -= dt; if (events.drop <= 0) { if (st >= 4 && st < 17) startDroplet(); events.drop = rand(105, 155); }
-  events.grb -= dt; if (events.grb <= 0) { if (st >= 8) startGRB(); events.grb = rand(85, 130); }
-  events.photoid -= dt; if (events.photoid <= 0) { const ok = st >= 9 && st < 15 && photoidStrike(); events.photoid = ok ? rand(55, 90) : 10; }
-  events.foil -= dt; if (events.foil <= 0) { if (st >= 10) startFoil(); events.foil = rand(155, 225); }
+  events.fleet -= dt; if (events.fleet <= 0) { if (st >= 2 && st < 14) spawnFleet(); events.fleet = rand(45, 76); }
+  events.meteor -= dt; if (events.meteor <= 0) { if (st >= 1) startMeteorStorm(); events.meteor = rand(42, 70); }
+  events.whiteHole -= dt; if (events.whiteHole <= 0) { if (st >= 3) spawnWhiteHole(); events.whiteHole = rand(105, 155); }
+  events.kilonova -= dt; if (events.kilonova <= 0) { if (st >= 5) startKilonova(); events.kilonova = rand(80, 125); }
+  events.drop -= dt; if (events.drop <= 0) { if (st >= 4 && st < 17) startDroplet(); events.drop = rand(110, 165); }
+  events.grb -= dt; if (events.grb <= 0) { if (st >= 8) startGRB(); events.grb = rand(90, 138); }
+  events.photoid -= dt; if (events.photoid <= 0) { const ok = st >= 9 && st < 15 && photoidStrike(); events.photoid = ok ? rand(60, 95) : 12; }
+  events.foil -= dt; if (events.foil <= 0) { if (st >= 10) startFoil(); events.foil = rand(165, 240); }
+  events.darkWave -= dt; if (events.darkWave <= 0) { if (st >= 14) startDarkEnergyWave(); events.darkWave = rand(55, 88); }
 }
 function updateExtraEvents(dt) {
   const p = player, alive = p && !p.dead;
@@ -1089,25 +1397,46 @@ function updateExtraEvents(dt) {
     if (g.t >= g.warnDur + g.fireDur + 0.5) g.dead = true;
   }
   grbs = grbs.filter((g) => !g.dead);
-  // White Hole (Gravity Overdrive buff)
+  // White Hole (Balanced 5s Gravity Overdrive buff — controlled, not screen-wiping!)
   for (const wh of whiteHoles) {
     wh.t += dt; wh.emitT -= dt;
     if (wh.emitT <= 0 && frags.length < MAXF && p) {
-      wh.emitT = 0.28;
-      const a = rand(0, TAU), spd = wh.r * rand(2.5, 5.5);
-      frags.push(new Body(p.m * 0.015, wh.x + Math.cos(a) * wh.r, wh.y + Math.sin(a) * wh.r, Math.cos(a) * spd, Math.sin(a) * spd, { frag: true, energy: true, rgb: [180, 245, 255], life: 22 }));
+      wh.emitT = 0.34;
+      const a = rand(0, TAU), spd = wh.r * rand(2.2, 4.5);
+      frags.push(new Body(p.m * 0.008, wh.x + Math.cos(a) * wh.r, wh.y + Math.sin(a) * wh.r, Math.cos(a) * spd, Math.sin(a) * spd, { frag: true, energy: true, rgb: [180, 245, 255], life: 20 }));
     }
-    if (alive && Math.hypot(p.x - wh.x, p.y - wh.y) < p.R + wh.r * 1.25) {
+    if (alive && Math.hypot(p.x - wh.x, p.y - wh.y) < p.R + wh.r * 1.2) {
       wh.dead = true;
-      overdriveT = 12; p.energy = 100; p.setMass(p.m * 1.12);
-      addRing(p.x, p.y, p.R, p.R * 9, 1.3, p.R * 0.3, [150, 245, 255]);
-      flash = Math.max(flash, 0.35); AudioSys.levelUp();
-      showWarning('⚡ 引力过载 12s · 吸力翻倍 · 无限推进能量！', 3.5, '#7ff8ff');
-      addPopup(p.x, p.y - p.R * 2, '+12% 质量 · 引力过载', '#9fffff', 17);
+      overdriveT = 5.0; p.energy = 100; p.setMass(p.m * 1.04);
+      addRing(p.x, p.y, p.R, p.R * 7, 1.1, p.R * 0.25, [150, 245, 255]);
+      flash = Math.max(flash, 0.25); AudioSys.levelUp();
+      showWarning('⚡ 白洞引力过载 5s · 移速与吸力小幅增强 · 无限能量', 3.0, '#7ff8ff');
+      addPopup(p.x, p.y - p.R * 2, '+4% 质量 · 5s 引力过载', '#9fffff', 16);
     }
     if (wh.t > wh.life) wh.dead = true;
   }
   whiteHoles = whiteHoles.filter((w) => !w.dead);
+  // Dark Energy Expansion Wave (post-Black-Hole cosmic event)
+  for (const dw of darkWaves) {
+    dw.t += dt; dw.r += dw.speed * dt;
+    if (alive) {
+      const dx = p.x - dw.x, dy = p.y - dw.y, d = Math.hypot(dx, dy) || 1;
+      // Riding the wave rim gives a smooth dark-energy speed surf boost!
+      if (Math.abs(d - dw.r) < p.R * 2.5) {
+        p.vx += (dx / d) * p.R * 2.4 * dt; p.vy += (dy / d) * p.R * 2.4 * dt;
+        p.energy = Math.min(100, p.energy + 20 * dt);
+      }
+    }
+    for (const b of bodies) {
+      if (b.dead || b.isPlayer || b.captured) continue;
+      const dx = b.x - dw.x, dy = b.y - dw.y, d = Math.hypot(dx, dy) || 1;
+      if (Math.abs(d - dw.r) < b.R * 3 + (p ? p.R * 1.5 : 30)) {
+        b.vx += (dx / d) * (p ? p.R * 1.8 : 40) * dt; b.vy += (dy / d) * (p ? p.R * 1.8 : 40) * dt;
+      }
+    }
+    if (dw.t > dw.life || dw.r > dw.maxR) dw.dead = true;
+  }
+  darkWaves = darkWaves.filter((w) => !w.dead);
 }
 function shatter(b, dx, dy, speed) {
   spawnFragments(b.x, b.y, b.vx, b.vy, b.m * 0.9, clamp(Math.round(12 + b.R / player.R * 10), 12, 26), speed, dx, dy, 1.4, b.rgb, 1, 0.5);
@@ -1135,9 +1464,13 @@ function updateShips(dt) {
           s.cool = rand(1.4, 2.8);
           const tx = p.x - dx / d * p.R * 0.9 + rand(-0.3, 0.3) * p.R, ty = p.y - dy / d * p.R * 0.9 + rand(-0.3, 0.3) * p.R;
           lasers.push({ s, tx, ty, t: 0.2 });
-          const loss = p.m * 0.004; p.setMass(p.m - loss);
-          if (frags.length < MAXF) frags.push(new Body(loss, tx, ty, p.vx - dx / d * p.R, p.vy - dy / d * p.R, { frag: true, rgb: p.rgb.slice(), hot: 1, nc: 0.8, life: 40 }));
-          sparks(tx, ty, p.vx, p.vy, 12, p.R * 1.5, p.R * 0.05, 1, 0.6);
+          if (hasTrait('magnetosphere')) {
+            sparks(tx, ty, p.vx, p.vy, 8, p.R * 1.5, p.R * 0.05, 0.6, 0.45);
+          } else {
+            const loss = p.m * 0.004 * (hasTrait('ironCore') ? 0.68 : 1); p.setMass(p.m - loss);
+            if (frags.length < MAXF) frags.push(new Body(loss, tx, ty, p.vx - dx / d * p.R, p.vy - dy / d * p.R, { frag: true, rgb: p.rgb.slice(), hot: 1, nc: 0.8, life: 40 }));
+            sparks(tx, ty, p.vx, p.vy, 12, p.R * 1.5, p.R * 0.05, 1, 0.6);
+          }
           const sp = sndPos(s.x, s.y); AudioSys.laser(sp.pan, Math.max(0.3, sp.vol));
         }
       }
@@ -1231,12 +1564,19 @@ function updateDrop(s, dt, alive, vr) {
       showWarning('「水滴」坠入了你的事件视界 · 被吞噬！', 3, '#9fe0ff'); AudioSys.impact(0.6, 0, 0.8); return;
     }
     if (p.invuln > 0) return;
+    if (ringShield > 0) {
+      ringShield = 0; p.invuln = 1.6; s.hitCd = 1.4;
+      addRing(p.x, p.y, p.R * 1.3, p.R * 4, 0.9, p.R * 0.2, [190, 230, 255]);
+      showWarning('🪐 璀璨星环替你格挡了水滴擦伤！', 2.4, '#9fe8ff');
+      AudioSys.impact(0.45, 0, 0.8, scaleOf(p));
+      return;
+    }
     s.hitsPlayer++;
-    const loss = p.kind === 'star' ? 0.08 : 0.12;
+    const loss = (p.kind === 'star' ? 0.08 : 0.12) * (hasTrait('ironCore') ? 0.68 : 1);
     spawnFragments(p.x, p.y, p.vx, p.vy, p.m * loss * 0.9, 24, dashSpeed * 0.18, s.vx, s.vy, 1.1, p.rgb, 1, 0.6);
     p.setMass(p.m * (1 - loss)); p.invuln = 1.6; s.hitCd = 1.4;
-    impactFX(p.x, p.y, p.vx, p.vy, p.R, 0.6, p.rgb, true);
-    flash = 0.35; shake = 20; showWarning(`被「水滴」擦伤 · 损失 ${Math.round(loss * 100)}% 质量（可回收碎片）`, 2.4, '#ff9a7a');
+    impactFX(p.x, p.y, p.vx, p.vy, p.R, 0.55, p.rgb, true, scaleOf(p));
+    flash = 0.3; shake = 18; showWarning(`被「水滴」擦伤 · 损失 ${Math.round(loss * 100)}% 质量（可回收碎片）`, 2.4, '#ff9a7a');
   }
 }
 function updateFoils(dt) {
@@ -1266,6 +1606,7 @@ function updatePlayer(dt) {
   const p = player; if (!p || p.dead) return;
   if (captureCd > 0) captureCd = Math.max(0, captureCd - dt);
   if (overdriveT > 0) overdriveT = Math.max(0, overdriveT - dt);
+  if (bhWarnCd > 0) bhWarnCd = Math.max(0, bhWarnCd - dt);
   let ix = 0, iy = 0, mag = 0;
   if (keys.KeyW || keys.ArrowUp) iy -= 1; if (keys.KeyS || keys.ArrowDown) iy += 1;
   if (keys.KeyA || keys.ArrowLeft) ix -= 1; if (keys.KeyD || keys.ArrowRight) ix += 1;
@@ -1273,34 +1614,108 @@ function updatePlayer(dt) {
   else if (joy.active && joy.mag > 0.04) { ix = joy.dx; iy = joy.dy; mag = joy.mag; }
   else if (mouse.active) { const mx = mouse.x - W / 2, my = mouse.y - H / 2, d = Math.hypot(mx, my); if (d > 10) { ix = mx / d; iy = my / d; mag = clamp(d / (MINWH * 0.28), 0, 1); } }
   const boost = (mouse.down || keys.Space || touchBoost) && (p.energy > 1 || overdriveT > 0) && mag > 0;
+  const regenMul = (hasTrait('cryoGlide') ? 1.25 : 1) * (hasTrait('pulsarSpin') ? 1.15 : 1);
   if (overdriveT > 0) p.energy = 100;
-  else if (boost) p.energy -= 28 * dt;
-  else p.energy = Math.min(100, p.energy + (8 + Math.min(combo, 15) * 0.4) * dt);
-  const odMul = overdriveT > 0 ? 1.45 : 1;
-  const k = (boost ? 4.4 : 2.05) * odMul * p.R * (p.kind === 'bh' ? 0.88 : p.kind === 'star' ? 0.92 : 1) * (p.collapse > 0 ? 0.25 : 1);
+  else if (boost) p.energy -= 27 * dt;
+  else p.energy = Math.min(100, p.energy + (8.5 + Math.min(combo, 15) * 0.35) * regenMul * dt);
+  const traitSpd = (hasTrait('cryoGlide') ? 1.18 : 1) * (hasTrait('darkHalo') && p.kind === 'bh' ? 1.2 : 1);
+  const odMul = overdriveT > 0 ? 1.24 : 1;
+  const k = (boost ? 4.4 : 2.05) * odMul * traitSpd * p.R * (p.kind === 'bh' ? 0.9 : p.kind === 'star' ? 0.94 : 1) * (p.collapse > 0 ? 0.25 : 1);
   p.vx += ix * mag * k * dt; p.vy += iy * mag * k * dt;
   const damp = Math.exp(-0.55 * dt); p.vx *= damp; p.vy *= damp;
-  if (boost && Math.random() < 0.8) {
-    const c = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [160, 120, 255] : p.kind === 'star' ? p.rgb : [130, 200, 255];
-    addP({ type: 'glow', x: p.x - ix * p.R, y: p.y - iy * p.R, vx: p.vx - ix * p.R * 3 + rand(-1, 1) * p.R * 0.4, vy: p.vy - iy * p.R * 3 + rand(-1, 1) * p.R * 0.4, life: 0.6, max: 0.6, size: p.R * 0.5, rgb: c, drag: 1 });
+  // Record speed-scaled celestial motion trail & emit dust/plasma wake!
+  const spd = Math.hypot(p.vx, p.vy), relSpd = spd / Math.max(p.R, 1e-4);
+  playerTrail.push({ x: p.x, y: p.y, spd: relSpd });
+  if (playerTrail.length > 34) playerTrail.shift();
+  if (relSpd > 0.65 && Math.random() < clamp(relSpd * 0.22, 0.12, 0.92)) {
+    const nx = p.vx / (spd || 1), ny = p.vy / (spd || 1), px2 = -ny, py2 = nx;
+    const off = rand(-0.65, 0.65) * p.R;
+    const wakeCol = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [255, 185, 110] : p.kind === 'star' ? p.rgb : p.style === 'ice' ? [165, 225, 255] : [185, 200, 225];
+    addP({
+      type: boost ? 'glow' : 'smoke',
+      x: p.x - nx * p.R * 0.9 + px2 * off, y: p.y - ny * p.R * 0.9 + py2 * off,
+      vx: p.vx * 0.18 - nx * p.R * rand(0.6, 1.8) + px2 * rand(-0.4, 0.4) * p.R,
+      vy: p.vy * 0.18 - ny * p.R * rand(0.6, 1.8) + py2 * rand(-0.4, 0.4) * p.R,
+      life: boost ? 0.55 : 0.9, max: boost ? 0.55 : 0.9,
+      size: p.R * (boost ? 0.42 : 0.26) * clamp(relSpd * 0.28, 0.4, 1.5),
+      grow: p.R * 0.25, rgb: wakeCol, drag: 1.4, add: true,
+    });
+  }
+  // Solar Flare trait: periodic coronal plasma burst chips nearby smaller bodies
+  if (hasTrait('solarFlare')) {
+    flareCd -= dt;
+    if (flareCd <= 0) {
+      flareCd = 6.5;
+      addRing(p.x, p.y, p.R * 1.1, p.R * 8, 1.0, p.R * 0.22, [255, 175, 90]);
+      for (const b of bodies) {
+        if (b === p || b.dead || b.captured || b.m >= p.m * 0.45) continue;
+        const d = Math.hypot(b.x - p.x, b.y - p.y);
+        if (d < p.R * 7.5) {
+          const loss = b.m * 0.18; b.setMass(b.m - loss); b.hot = 1;
+          spawnFragments(b.x, b.y, b.vx, b.vy, loss * 0.9, 6, p.R * 2.5, p.x - b.x, p.y - b.y, 0.8, [255, 180, 90], 1, 0.2);
+        }
+      }
+    }
+  }
+  // Quasar / Supermassive BH boosting surges polar relativistic jets that shred nearby smaller bodies!
+  if (boost && p.kind === 'bh' && p.stage >= 2) {
+    const jAng = p.tilt * 0.35 + Math.PI / 2, jx = Math.cos(jAng), jy = Math.sin(jAng), jLen = p.R * (p.stage >= 3 ? 28 : 16);
+    for (const b of bodies) {
+      if (b === p || b.dead || b.captured || b.kind === 'bh' || b.m >= p.m * 0.28) continue;
+      const dx = b.x - p.x, dy = b.y - p.y;
+      const along = Math.abs(dx * jx + dy * jy), perp = Math.abs(-dx * jy + dy * jx);
+      if (along > p.R * 1.5 && along < jLen && perp < p.R * 0.95 + b.R) {
+        shatter(b, jx * (dx * jx + dy * jy >= 0 ? 1 : -1), jy * (dx * jx + dy * jy >= 0 ? 1 : -1), p.R * 4.5);
+      }
+    }
   }
   if (p.invuln > 0) p.invuln -= dt;
-  if (!tidalInfo && p.stress > 0) p.stress = Math.max(0, p.stress - dt);
+  if (!tidalInfo && !rocheDuel && p.stress > 0) p.stress = Math.max(0, p.stress - dt);
   if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
-  // Check nearby larger black hole event horizon & gravitational capture zone
+  // Check nearby larger Black Hole — Ergosphere Gravitational Slingshot vs Event Horizon Infall!
   bhPullInfo = null;
   if (p.invuln <= 0) {
     for (const b of attractors) {
       if (b === p || b.dead || b.kind !== 'bh') continue;
       if (p.kind === 'bh' && b.m <= p.m * 1.05) continue;
-      const d = Math.hypot(b.x - p.x, b.y - p.y);
-      if (d < b.R * 2.55 + p.R * 0.45) {
+      const dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy) || 1;
+      if (d < b.R * 1.85 + p.R * 0.35) {
         startBHFall(b); return;
-      } else if (d < b.R * 7.8) {
-        bhPullInfo = { bh: b, frac: clamp(1 - (d - b.R * 2.55) / (b.R * 5.25), 0, 1) };
+      } else if (d < b.R * 6.8) {
+        const ux = dx / d, uy = dy / d;
+        // Tangential velocity (Interstellar Penrose / Oberth slingshot!)
+        const tx = -uy, ty = ux;
+        const vTan = (p.vx - b.vx) * tx + (p.vy - b.vy) * ty;
+        const inputTan = ix * tx + iy * ty;
+        const tangSign = vTan >= 0 ? 1 : -1;
+        // Build slingshot charge when skimming tangentially with Boost!
+        const goodTangent = Math.abs(inputTan) > 0.45 && (boost || mag > 0.6);
+        if (goodTangent) {
+          slingshotCharge = clamp(slingshotCharge + dt * (boost ? 0.62 : 0.32), 0, 1);
+          // Subtle tangential Oberth assist
+          p.vx += tx * tangSign * p.R * 2.2 * dt; p.vy += ty * tangSign * p.R * 2.2 * dt;
+        } else {
+          slingshotCharge = Math.max(0, slingshotCharge - dt * 0.22);
+        }
+        bhPullInfo = { bh: b, frac: clamp(1 - (d - b.R * 1.85) / (b.R * 4.95), 0, 1), tangSign, charge: slingshotCharge };
+        // Execute Gravitational Slingshot Escape when charged to 100%!
+        if (slingshotCharge >= 1.0) {
+          slingshotCharge = 0; bhPullInfo = null;
+          const escX = (ux * 0.68 + tx * tangSign * 0.73), escY = (uy * 0.68 + ty * tangSign * 0.73);
+          const kick = p.R * 14.5;
+          p.vx = b.vx + escX * kick; p.vy = b.vy + escY * kick;
+          p.invuln = 2.6; p.energy = 100; p.setMass(p.m * 1.06); stats.slingshots++;
+          addRing(p.x, p.y, p.R, p.R * 10, 1.3, p.R * 0.3, [120, 245, 255]);
+          sparks(p.x, p.y, p.vx * 0.3, p.vy * 0.3, 45, p.R * 5, p.R * 0.14, 1, 1.1);
+          flash = Math.max(flash, 0.3); AudioSys.levelUp();
+          showWarning('🚀 彭罗斯引力弹弓脱险成功！（借黑洞自转角动量弹射 +6% 质量）', 3.6, '#7ff8ff');
+          addPopup(p.x, p.y - p.R * 2.2, '🚀 引力弹弓脱险！', '#8cf8ff', 18);
+          break;
+        }
       }
     }
   }
+  if (!bhPullInfo && slingshotCharge > 0) slingshotCharge = Math.max(0, slingshotCharge - dt * 0.5);
   // stellar evolution
   if (p.kind !== 'bh' && p.m >= SN_MASS && !p.collapse) {
     p.collapse = 3; showWarning('☢ 铁核形成 · 引力坍缩开始！', 3, '#ffa060'); AudioSys.collapse();
@@ -1318,15 +1733,19 @@ function updatePlayer(dt) {
   }
   const kg = kgOf(p.m, p.kind === 'bh'); if (kg > stats.maxKg) { stats.maxKg = kg; stats.maxName = nameOf(p); }
   if (bhPullInfo) {
-    showWarning(`⚠ 正在滑向「${nameOf(bhPullInfo.bh)}」事件视界 · 全力推进逃离！`, 0.35, '#c488ff');
-    AudioSys.setTear(Math.max(0.35, bhPullInfo.frac));
-  } else if (tidalInfo) {
-    showWarning(`⚠ 潮汐撕裂中 · 你已进入「${nameOf(tidalInfo)}」的洛希极限`, 0.3, '#ff7a5a');
-    AudioSys.setTear(clamp(p._t - 1, 0.2, 1));
+    const pct = Math.round(bhPullInfo.charge * 100);
+    showWarning(`⚠ 黑洞引力井 · 沿青色切线推进触发「引力弹弓」(${pct}%) 或按 C 卫星反推！`, 0.35, '#c894ff');
+    AudioSys.setTear(Math.max(0.3, bhPullInfo.frac));
+  } else if (rocheDuel) {
+    const msg = rocheDuel.inside
+      ? `⚠ 潮汐瓦解中 (${Math.round(p.stress * 100)}%) · 按 C/E 卫星撞击反推或全力推进挣脱！`
+      : `⚠ 临近「${nameOf(rocheDuel.host)}」洛希极限 · 推进拉扯或按 C 让卫星撞开对方！`;
+    showWarning(msg, 0.35, rocheDuel.inside ? '#ff6a55' : '#ffb960');
+    AudioSys.setTear(rocheDuel.inside ? clamp(p.stress, 0.35, 1) : 0.2);
   } else AudioSys.setTear(0);
 }
 function onLevelUp() {
-  const p = player, isBH = p.kind === 'bh';
+  const p = player, isBH = p.kind === 'bh', lvl = playerLevel(p);
   const s = isBH ? BH_STAGES[p.stage] : STAGES[p.stage];
   let sub = s.en;
   if (!isBH && p.stage === 9) sub = '氢核聚变点燃 · IGNITION';
@@ -1337,14 +1756,18 @@ function onLevelUp() {
   addRing(p.x, p.y, p.R, p.R * 6, 1.6, p.R * 0.2, [140, 200, 255]);
   addRing(p.x, p.y, p.R, p.R * 3.5, 2.2, p.R * 0.35, [255, 220, 170]);
   flash = Math.max(flash, 0.25);
+  // Awaken random diet-influenced evolutionary traits on milestone stages!
+  if ([2, 4, 6, 8, 10, 13, 16, 19].indexOf(lvl) >= 0) awardTrait(lvl);
 }
 function harvest() {
-  const p = player; if (!p || p.dead) return; let n = 0;
+  const p = player; if (!p || p.dead) return;
+  if ((rocheDuel || bhPullInfo) && rocheCounterPush()) return;
+  let n = 0;
   for (const b of bodies) if ((b.sat || b.captured) && !b.dead) { b.harvest = true; n++; }
   if (n) { showWarning(`收割 ${n} 颗卫星`, 1.5, '#9fe0ff'); AudioSys.warp(0.5); }
 }
 
-// ============================================================ Black Hole Event Horizon Infall Cinematic
+// ============================================================ Black Hole Event Horizon Interior & Cosmic Epoch Witnessing
 function startBHFall(bh) {
   if (state !== 'play') return;
   const p = player;
@@ -1353,15 +1776,21 @@ function startBHFall(bh) {
   AudioSys.bhFall();
   const dx = p.x - bh.x, dy = p.y - bh.y;
   const dist = Math.max(Math.hypot(dx, dy), bh.R * 1.4);
-  const streaks = [];
-  for (let i = 0; i < 160; i++) {
-    streaks.push({ a: rand(0, TAU), r: rand(0.18, 1.35), spd: rand(0.6, 2.2), col: kelvin(rand(3500, 22000)), w: rand(1, 2.6) });
+  const streaks = [], snFlashes = [], miniGals = [];
+  for (let i = 0; i < 180; i++) {
+    streaks.push({ a: rand(0, TAU), r: rand(0.14, 1.35), spd: rand(0.7, 2.4), col: kelvin(rand(3200, 24000)), w: rand(1, 2.5) });
+  }
+  for (let i = 0; i < 36; i++) {
+    snFlashes.push({ a: rand(0, TAU), r: rand(0.12, 0.82), t0: rand(2.4, 5.8), dur: rand(0.35, 0.85), col: pick([[255, 245, 210], [160, 220, 255], [255, 190, 120]]) });
+  }
+  for (let i = 0; i < 12; i++) {
+    miniGals.push({ a: rand(0, TAU), r: rand(0.15, 0.72), spd: rand(0.4, 1.1) * (i % 2 ? 1 : -1), sz: rand(0.05, 0.13), col: pick([[165, 205, 255], [255, 205, 145], [205, 165, 255]]) });
   }
   bhFall = {
-    bh, t: 0, dur: 4.8,
+    bh, t: 0, dur: 11.2,
     ang: Math.atan2(dy, dx), dist0: dist, startZoom: zoom,
     bhName: nameOf(bh), pRgb: p.rgb.slice(), pKind: p.kind, pR: p.R,
-    streaks, phaseIdx: -1,
+    streaks, snFlashes, miniGals, phaseIdx: -1,
   };
   document.getElementById('hud').classList.add('hidden');
   warnEl.classList.remove('show');
@@ -1369,33 +1798,30 @@ function startBHFall(bh) {
 function updateBHFall(dt) {
   const bf = bhFall; if (!bf) return;
   bf.t += dt;
-  const f = clamp(bf.t / bf.dur, 0, 1);
   const bh = bf.bh, p = player;
-  // Spiral infall into event horizon
-  const spiralF = Math.pow(clamp(bf.t / 2.2, 0, 1), 1.65);
-  bf.ang += dt * (2.6 + spiralF * 14);
-  const curDist = lerp(bf.dist0, bh.R * 0.15, spiralF);
+  // Act 1: Spiral infall & tidal ribbons (0 - 2.6s)
+  const spiralF = Math.pow(clamp(bf.t / 2.5, 0, 1), 1.6);
+  bf.ang += dt * (2.4 + spiralF * 13);
+  const curDist = lerp(bf.dist0, bh.R * 0.12, spiralF);
   if (p) {
     p.x = bh.x + Math.cos(bf.ang) * curDist;
     p.y = bh.y + Math.sin(bf.ang) * curDist;
     p.stress = Math.min(3.5, spiralF * 3.8);
     p.stressAng = Math.atan2(bh.y - p.y, bh.x - p.x);
-    if (bf.t < 2.2 && Math.random() < 0.85) {
-      sparks(p.x, p.y, (bh.x - p.x) * 2.5, (bh.y - p.y) * 2.5, 4, p.R * 2, p.R * 0.14, 1, 0.7);
-    }
+    if (bf.t < 2.5 && Math.random() < 0.8) sparks(p.x, p.y, (bh.x - p.x) * 2.2, (bh.y - p.y) * 2.2, 3, p.R * 2, p.R * 0.14, 1, 0.7);
   }
-  // Camera smoothly dives into the black hole shadow
-  cam.x = lerp(cam.x, bh.x, Math.min(1, dt * 4.5));
-  cam.y = lerp(cam.y, bh.y, Math.min(1, dt * 4.5));
-  const targetZ = bf.startZoom * (1 + Math.pow(f, 2.1) * 16);
-  zoom = lerp(zoom, targetZ, Math.min(1, dt * 3.5));
-  shake = Math.max(shake, (bf.t < 3.6 ? 6 + f * 20 : (1 - (bf.t - 3.6) / 1.2) * 28));
-  if (bf.t > 3.9 && bf.t < 4.15) flash = Math.max(flash, 0.95);
-  // Scientific stage captions during infall
+  cam.x = lerp(cam.x, bh.x, Math.min(1, dt * 4));
+  cam.y = lerp(cam.y, bh.y, Math.min(1, dt * 4));
+  zoom = lerp(zoom, bf.startZoom * (1 + Math.pow(clamp(bf.t / 4.5, 0, 1), 2.0) * 14), Math.min(1, dt * 3));
+  shake = Math.max(shake, bf.t < 3.0 ? 5 + spiralF * 14 : bf.t > 9.2 ? (1 - (bf.t - 9.2) / 2.0) * 18 : 2.5);
+  if (bf.t > 10.1 && bf.t < 10.45) flash = Math.max(flash, 0.95);
+  // Scientific & Three-Body poetic captions through external cosmic epochs!
   const caps = [
-    [0.05, '潮汐面条化 · SPAGHETTIFICATION', '越过光子球层 —— 引力梯度将天体沿径向剧烈撕裂'],
-    [1.65, '穿越事件视界 · Rs = 2GM / c²', '引力时间膨胀：外部宇宙的光蓝移压缩成头顶光环，时间飞速流逝'],
-    [3.35, '抵达时空奇点 · SINGULARITY', '空间与时间角色互换 —— 所有测地线终结于无穷曲率'],
+    [0.1, '告别这个宇宙 · 越过事件视界', 'Rs = 2GM/c² —— 单向时空之门在身后关闭，潮汐力将物质拉成光丝'],
+    [2.5, '引力时间膨胀 · 外部 +1000 万年', '回望头顶压缩的蓝移天空：无数恒星在你眼前飞速燃尽，超新星接连绽放'],
+    [4.6, '外部宇宙：+100 亿年 · 星系融合纪元', '整个宇宙的亿万年如快进胶片掠过 —— 星系彼此撞击融合，群星渐入红矮星暮色'],
+    [6.6, '外部宇宙：+10¹⁰⁰ 年 · 黑洞与热寂纪元', '最后一颗恒星熄灭，宇宙冷却至余烬与霍金辐射的微光……你见证了一个宇宙的终结'],
+    [8.6, '视界深处 · 空间化作时间', '奇点并非前方的地点，而是无法回避的未来 —— 所有时空测地线终结于普朗克奇点'],
   ];
   let pi = -1;
   for (let i = 0; i < caps.length; i++) if (bf.t >= caps[i][0]) pi = i;
@@ -1406,29 +1832,27 @@ function updateBHFall(dt) {
   }
   if (bf.t >= bf.dur) {
     el.classList.remove('show');
-    const reason = `坠入「${bf.bhName}」事件视界 —— 经历潮汐面条化与时空奇点坍缩`;
+    const reason = `穿越「${bf.bhName}」事件视界 —— 在极速时间膨胀中目睹了外部宇宙的亿万年轮回`;
     bhFall = null;
     finishBHFall(reason);
   }
 }
 function drawBHFall(t) {
   const bf = bhFall; if (!bf) return;
-  const cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.65;
-  const p1 = smooth(0.0, 1.8, bf.t);
-  const p2 = smooth(1.6, 3.5, bf.t);
-  const p3 = smooth(3.4, 4.4, bf.t);
-  // 1. Render world & spaghettifying player during early infall
-  if (p2 < 0.95) {
-    ctx.save();
-    ctx.globalAlpha = 1 - p2 * 0.85;
-    drawBackground(1);
-    renderWorld(t);
-    // Fiery tidal ribbon ripped from player into the black hole!
-    if (player && bf.t < 2.2) {
+  const cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.68;
+  const p1 = smooth(0.0, 2.5, bf.t);      // infall & spaghettification
+  const p2 = smooth(2.2, 6.8, bf.t);      // external sky window compressing & speeding up
+  const pHeat = smooth(6.2, 8.6, bf.t);   // heat-death reddening & Hawking embers
+  const pFunnel = smooth(7.6, 10.2, bf.t);// Kruskal spacetime funnel collapse
+  // 1. World fades into horizon blackness
+  if (p1 < 0.96) {
+    ctx.save(); ctx.globalAlpha = 1 - p1 * 0.9;
+    drawBackground(1); renderWorld(t);
+    if (player && bf.t < 2.5) {
       const sx1 = w2sx(player.x), sy1 = w2sy(player.y), sx2 = w2sx(bf.bh.x), sy2 = w2sy(bf.bh.y);
       ctx.globalCompositeOperation = 'lighter';
       const g = ctx.createLinearGradient(sx1, sy1, sx2, sy2);
-      g.addColorStop(0, rgbs(bf.pRgb, 0.9)); g.addColorStop(0.5, 'rgba(255,190,110,0.95)'); g.addColorStop(1, 'rgba(255,245,220,0)');
+      g.addColorStop(0, rgbs(bf.pRgb, 0.9)); g.addColorStop(0.5, 'rgba(255,195,115,0.95)'); g.addColorStop(1, 'rgba(255,245,220,0)');
       ctx.strokeStyle = g; ctx.lineWidth = Math.max(3, bf.pR * zoom * (1.2 - p1 * 0.7));
       ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.quadraticCurveTo((sx1 + sx2) / 2 + Math.sin(t * 9) * 35, (sy1 + sy2) / 2 - Math.cos(t * 9) * 35, sx2, sy2); ctx.stroke();
       ctx.globalCompositeOperation = 'source-over';
@@ -1437,57 +1861,99 @@ function drawBHFall(t) {
   } else {
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   }
-  // 2. Relativistic aberration & Einstein Ring — outside universe compresses into a blazing blueshifted ring!
-  const skyR = lerp(maxR * 0.95, MINWH * 0.04, Math.pow(p2, 1.2) * 0.78 + p3 * 0.22);
-  // Rising abyssal blackness outside the compressing sky window
-  if (p2 > 0.02) {
-    const abyss = ctx.createRadialGradient(cx, cy, skyR * 0.72, cx, cy, skyR * 1.45);
+  // 2. Compressing relativistic sky window showing external universe racing through epochs!
+  const skyR = lerp(maxR * 0.9, MINWH * 0.14, p2 * 0.85) * (1 - pFunnel * 0.82);
+  if (p1 > 0.15) {
+    const abyss = ctx.createRadialGradient(cx, cy, skyR * 0.85, cx, cy, skyR * 1.55);
     abyss.addColorStop(0, 'rgba(0,0,0,0)');
-    abyss.addColorStop(0.65, `rgba(0,0,4,${0.88 * p2})`);
-    abyss.addColorStop(1, `rgba(0,0,0,${Math.min(1, p2 * 1.3)})`);
+    abyss.addColorStop(0.6, `rgba(0,0,6,${0.9 * p1})`);
+    abyss.addColorStop(1, `rgba(0,0,0,${Math.min(1, p1 * 1.25)})`);
     ctx.fillStyle = abyss; ctx.fillRect(0, 0, W, H);
   }
-  // Swirling blueshifted Einstein Ring & fast-forwarding external cosmos streaks
   ctx.save(); ctx.translate(cx, cy);
   ctx.globalCompositeOperation = 'lighter';
-  const ringAlpha = clamp(p1 * 0.95, 0, 1) * (1 - smooth(4.1, 4.7, bf.t));
-  if (ringAlpha > 0.01) {
-    // Doppler blueshift tint increases as you cross horizon
-    const bs = p2;
-    const rCol = [lerp(255, 165, bs), lerp(195, 225, bs), lerp(120, 255, bs)];
+  const windowAlpha = clamp(p1 * 1.05, 0, 1) * (1 - smooth(9.9, 10.7, bf.t));
+  if (windowAlpha > 0.01 && skyR > 4) {
+    // Inside the sky window: fast-forwarding galaxies & supernovae!
+    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, skyR * 1.05, 0, TAU); ctx.clip();
+    // Swirling colliding mini-galaxies (epochs 2.5s - 7.5s)
+    const galVis = smooth(2.6, 4.2, bf.t) * (1 - smooth(6.8, 8.4, bf.t));
+    if (galVis > 0.01) {
+      for (const mg of bf.miniGals) {
+        const a = mg.a + bf.t * mg.spd * (1 + p2 * 2.5);
+        const r = skyR * mg.r * (1 - p2 * 0.25);
+        const gx = Math.cos(a) * r, gy = Math.sin(a) * r, gs = skyR * mg.sz;
+        ctx.save(); ctx.translate(gx, gy); ctx.rotate(a * 2.2); ctx.scale(1, 0.45);
+        ctx.globalAlpha = galVis * 0.72;
+        ctx.drawImage(getGlow(mg.col), -gs * 2, -gs * 2, gs * 4, gs * 4);
+        ctx.strokeStyle = rgbs(mg.col, galVis * 0.6); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, gs * 0.85, 0, Math.PI * 1.4); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    // Popping supernova flashes across the fast-forwarding cosmos!
+    for (const sn of bf.snFlashes) {
+      const dtSn = bf.t - sn.t0;
+      if (dtSn < 0 || dtSn > sn.dur) continue;
+      const env = Math.sin((dtSn / sn.dur) * Math.PI);
+      const sx = Math.cos(sn.a + bf.t * 0.7) * skyR * sn.r, sy = Math.sin(sn.a + bf.t * 0.7) * skyR * sn.r;
+      const sr = skyR * (0.04 + env * 0.14);
+      ctx.globalAlpha = env * 0.95;
+      ctx.drawImage(getGlow(sn.col), sx - sr, sy - sr, sr * 2, sr * 2);
+    }
+    ctx.globalAlpha = 1; ctx.restore();
+    // Swirling starlight streaks (blueshift -> red heat-death twilight!)
+    const ringCol = pHeat > 0.05
+      ? [lerp(165, 210, pHeat), lerp(225, 95, pHeat), lerp(255, 65, pHeat)]
+      : [lerp(255, 165, p2), lerp(195, 225, p2), lerp(125, 255, p2)];
     for (const s of bf.streaks) {
-      const ang = s.a + bf.t * s.spd * (1 + p2 * 6.5);
-      const rad = skyR * (0.82 + s.r * (0.45 - p2 * 0.3));
-      const arcLen = 0.08 + p1 * 0.22 + p2 * 0.45;
-      ctx.strokeStyle = rgbs([lerp(s.col[0], 170, bs), lerp(s.col[1], 225, bs), 255], ringAlpha * 0.55);
-      ctx.lineWidth = s.w * (1 + p2 * 0.8);
+      const ang = s.a + bf.t * s.spd * (1 + p2 * 5.2);
+      const rad = skyR * (0.85 + s.r * (0.38 - p2 * 0.22));
+      const arcLen = 0.07 + p1 * 0.18 + p2 * 0.42;
+      ctx.strokeStyle = rgbs([lerp(s.col[0], ringCol[0], 0.65), lerp(s.col[1], ringCol[1], 0.65), lerp(s.col[2], ringCol[2], 0.65)], windowAlpha * (0.55 - pHeat * 0.22));
+      ctx.lineWidth = s.w * (1 + p2 * 0.6);
       ctx.beginPath(); ctx.arc(0, 0, rad, ang, ang + arcLen); ctx.stroke();
     }
     // Primary glowing Einstein / Photon Ring
-    const rg = ctx.createRadialGradient(0, 0, skyR * 0.78, 0, 0, skyR * 1.28);
+    const rg = ctx.createRadialGradient(0, 0, skyR * 0.78, 0, 0, skyR * 1.32);
     rg.addColorStop(0, 'rgba(0,0,0,0)');
-    rg.addColorStop(0.42, rgbs(rCol, ringAlpha * 0.92));
-    rg.addColorStop(0.54, `rgba(255,255,255,${ringAlpha})`);
-    rg.addColorStop(0.7, rgbs([120, 180, 255], ringAlpha * 0.55));
+    rg.addColorStop(0.42, rgbs(ringCol, windowAlpha * (0.9 - pHeat * 0.35)));
+    rg.addColorStop(0.54, `rgba(255,255,255,${windowAlpha * (1 - pHeat * 0.45)})`);
+    rg.addColorStop(0.72, rgbs(ringCol, windowAlpha * 0.42));
     rg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, skyR * 1.3, 0, TAU); ctx.fill();
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, skyR * 1.34, 0, TAU); ctx.fill();
   }
-  // Singularity Planck pinpoint collapse
-  if (p3 > 0.05) {
-    const pinR = lerp(MINWH * 0.28, 3, p3);
-    const pinA = (1 - smooth(4.15, 4.75, bf.t));
-    if (pinA > 0.01) {
-      const pg = ctx.createRadialGradient(0, 0, 0, 0, 0, pinR * 4);
-      pg.addColorStop(0, `rgba(255,255,255,${pinA})`);
-      pg.addColorStop(0.3, `rgba(170,225,255,${pinA * 0.8})`);
-      pg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, pinR * 4, 0, TAU); ctx.fill();
+  // 3. Kruskal-Szekeres Spacetime Funnel Grid (Act 3: Space becomes Time!)
+  if (pFunnel > 0.04) {
+    const fa = pFunnel * (1 - smooth(10.1, 10.9, bf.t));
+    ctx.strokeStyle = `rgba(140,210,255,${fa * 0.38})`; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 16; i++) {
+      const a = i * TAU / 16 + bf.t * 0.28;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * skyR * 0.5, Math.sin(a) * skyR * 0.5);
+      ctx.lineTo(Math.cos(a + 0.55) * maxR, Math.sin(a + 0.55) * maxR); ctx.stroke();
     }
+    for (let k = 1; k <= 8; k++) {
+      const phase = ((k / 8 - bf.t * 0.35) % 1 + 1) % 1;
+      const rr = Math.pow(phase, 2.1) * maxR;
+      ctx.strokeStyle = `rgba(255,215,165,${fa * 0.32 * (1 - phase)})`;
+      ctx.beginPath(); ctx.arc(0, 0, rr, 0, TAU); ctx.stroke();
+    }
+    // Singularity Planck pinpoint
+    const pinR = lerp(MINWH * 0.22, 4, pFunnel);
+    const pg = ctx.createRadialGradient(0, 0, 0, 0, 0, pinR * 4.5);
+    pg.addColorStop(0, `rgba(255,255,255,${fa})`);
+    pg.addColorStop(0.28, `rgba(180,230,255,${fa * 0.78})`);
+    pg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, pinR * 4.5, 0, TAU); ctx.fill();
   }
   ctx.restore();
   ctx.globalCompositeOperation = 'source-over';
-  if (bf.t > 4.2) {
-    ctx.fillStyle = `rgba(0,0,0,${clamp((bf.t - 4.2) / 0.55, 0, 1)})`;
+  if (bf.t > 3.5 && bf.t < 10.3) {
+    ctx.fillStyle = 'rgba(200,220,255,0.45)'; ctx.font = '400 12px -apple-system,"PingFang SC",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('点击屏幕可跳过视界漫游', W / 2, H - 28);
+  }
+  if (bf.t > 10.3) {
+    ctx.fillStyle = `rgba(0,0,0,${clamp((bf.t - 10.3) / 0.8, 0, 1)})`;
     ctx.fillRect(0, 0, W, H);
   }
 }
@@ -1499,7 +1965,7 @@ function finishBHFall(reason) {
   document.getElementById('goStats').innerHTML =
     `<span>最高形态</span><b>${stats.maxName}</b><span>最大质量</span><b>${fmtKg(stats.maxKg)}</b>` +
     `<span>吞噬天体</span><b>${stats.eaten}</b><span>捕获卫星</span><b>${stats.capturedTotal}</b>` +
-    `<span>存活时间</span><b>${Math.floor(t / 60)} 分 ${t % 60} 秒</b>`;
+    `<span>引力弹弓 / 脱险</span><b>${stats.slingshots} / ${stats.rocheEscapes}</b><span>存活时间</span><b>${Math.floor(t / 60)} 分 ${t % 60} 秒</b>`;
   document.getElementById('gameover').classList.remove('hidden');
   document.getElementById('hud').classList.add('hidden');
 }
@@ -1507,10 +1973,13 @@ function finishBHFall(reason) {
 // ============================================================ game flow
 function resetWorld() {
   bodies = []; frags = []; ships = []; parts = []; rings = []; popups = []; lasers = []; foils = [];
-  satBolts = []; grbs = []; kilonovas = []; whiteHoles = []; bhFall = null; captureCd = 0; overdriveT = 0; bhPullInfo = null;
-  events.fleet = 28; events.drop = 88; events.photoid = 42; events.foil = 125;
-  events.meteor = 22; events.kilonova = 68; events.grb = 92; events.whiteHole = 55;
-  stats.eaten = 0; stats.maxKg = 0; stats.maxName = ''; stats.dodgedDrop = 0; stats.capturedTotal = 0;
+  satBolts = []; grbs = []; kilonovas = []; whiteHoles = []; darkWaves = [];
+  bhFall = null; tidalBreakup = null; captureCd = 0; overdriveT = 0; bhPullInfo = null; rocheDuel = null;
+  playerTraits = []; diet = { rock: 0, ice: 0, lava: 0, gas: 0, star: 0, bh: 0 }; ringShield = 0; flareCd = 6;
+  playerTrail = []; slingshotCharge = 0; bhWarnCd = 0; updateTraitUI();
+  events.fleet = 32; events.drop = 95; events.photoid = 48; events.foil = 145;
+  events.meteor = 26; events.kilonova = 78; events.grb = 105; events.whiteHole = 95; events.darkWave = 75;
+  stats.eaten = 0; stats.maxKg = 0; stats.maxName = ''; stats.dodgedDrop = 0; stats.capturedTotal = 0; stats.slingshots = 0; stats.rocheEscapes = 0;
 }
 function newGame() {
   resetWorld();
@@ -1521,9 +1990,9 @@ function newGame() {
   lastStageKey = (player.kind === 'bh' ? 100 : 0) + player.stage;
   cam.x = 0; cam.y = 0; zoom = targetZoom(); playTime = 0;
   const vr = viewRadius();
-  const initCount = playerLevel(player) >= 9 ? 76 : 54;
+  const initCount = playerLevel(player) >= 9 ? 74 : 54;
   for (let i = 0; i < initCount; i++) spawnBody(vr, true);
-  for (let i = 0; i < 80; i++) spawnEnergy(vr, true);
+  for (let i = 0; i < 75; i++) spawnEnergy(vr, true);
   state = 'play';
   document.getElementById('hud').classList.remove('hidden');
   document.getElementById('gameover').classList.add('hidden');
@@ -1535,22 +2004,23 @@ function newGame() {
     if (ev === 'drop') startDroplet(); if (ev === 'foil') startFoil(); if (ev === 'fleet') spawnFleet();
     if (ev === 'photoid') photoidStrike(); if (ev === 'sn') player.setMass(SN_MASS);
     if (ev === 'meteor') startMeteorStorm(); if (ev === 'kilonova') startKilonova();
-    if (ev === 'grb') startGRB(); if (ev === 'wh') spawnWhiteHole();
+    if (ev === 'grb') startGRB(); if (ev === 'wh') spawnWhiteHole(); if (ev === 'darkwave') startDarkEnergyWave();
     if (ev === 'bhfall') { const bh = new Body(player.m * 8, player.x + player.R * 6, player.y, 0, 0, { kind: 'bh' }); bodies.push(bh); startBHFall(bh); }
-  }, 1000);
+    if (ev === 'tde') { const st = new Body(player.m * 18, player.x + player.R * 6, player.y, 0, 0); bodies.push(st); startTidalBreakup(st); }
+  }, 900);
 }
 function gameOver(reason) {
   if (state !== 'play') return;
   const p = player; state = 'dead'; p.dead = true;
   spawnFragments(p.x, p.y, p.vx, p.vy, p.m * 0.5, 40, p.R * 4, 0, 0, Math.PI, p.rgb, 1, 0.3);
-  impactFX(p.x, p.y, p.vx, p.vy, p.R, 1, p.rgb, true);
+  impactFX(p.x, p.y, p.vx, p.vy, p.R, 1, p.rgb, true, scaleOf(p));
   AudioSys.setTear(0);
   document.getElementById('goReason').textContent = reason;
   const t = Math.floor(playTime);
   document.getElementById('goStats').innerHTML =
     `<span>最高形态</span><b>${stats.maxName}</b><span>最大质量</span><b>${fmtKg(stats.maxKg)}</b>` +
     `<span>吞噬天体</span><b>${stats.eaten}</b><span>捕获卫星</span><b>${stats.capturedTotal}</b>` +
-    `<span>存活时间</span><b>${Math.floor(t / 60)} 分 ${t % 60} 秒</b>`;
+    `<span>引力弹弓 / 脱险</span><b>${stats.slingshots} / ${stats.rocheEscapes}</b><span>存活时间</span><b>${Math.floor(t / 60)} 分 ${t % 60} 秒</b>`;
   setTimeout(() => { document.getElementById('gameover').classList.remove('hidden'); document.getElementById('hud').classList.add('hidden'); }, 2200);
 }
 
@@ -1729,7 +2199,34 @@ function drawStar(b, sx, sy, sr, t) {
     }
     ctx.setLineDash([]); ctx.restore();
   }
+  // Dark Energy Expansion Waves
+  for (const dw of darkWaves) {
+    const sx = w2sx(dw.x), sy = w2sy(dw.y), sr = dw.r * zoom;
+    const fade = clamp(1 - dw.t / dw.life, 0, 1);
+    ctx.strokeStyle = `rgba(195,140,255,${0.55 * fade})`; ctx.lineWidth = Math.max(2, 6 * fade);
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(120,210,255,${0.25 * fade})`; ctx.lineWidth = 14 * fade;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.96, 0, TAU); ctx.stroke();
+  }
   ctx.globalCompositeOperation = 'source-over';
+}
+function drawPlayerTrail() {
+  const p = player; if (!p || p.dead || playerTrail.length < 3) return;
+  const curSpd = Math.hypot(p.vx, p.vy) / Math.max(p.R, 1e-4);
+  if (curSpd < 0.35) return;
+  const strength = clamp((curSpd - 0.3) / 4.2, 0.1, 1);
+  const col = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [255, 175, 100] : p.kind === 'star' ? p.rgb : p.style === 'ice' ? [165, 225, 255] : [185, 205, 235];
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  const n = playerTrail.length;
+  for (let i = 1; i < n; i++) {
+    const f = i / n;
+    const a = playerTrail[i - 1], b = playerTrail[i];
+    const w = Math.max(1.2, p.R * zoom * (0.18 + 0.72 * f) * strength);
+    ctx.strokeStyle = rgbs(col, f * f * 0.34 * strength);
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(w2sx(a.x), w2sy(a.y)); ctx.lineTo(w2sx(b.x), w2sy(b.y)); ctx.stroke();
+  }
+  ctx.restore();
 }
 function drawPulsar(b, sx, sy, sr, t) {
   const r = Math.max(sr, 1.5);
@@ -1915,7 +2412,34 @@ function drawShips(t) {
     ctx.strokeStyle = `rgba(255,90,80,${l.t * 5 * 0.35})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     ctx.strokeStyle = `rgba(255,220,210,${l.t * 5})`; ctx.lineWidth = 1.4; ctx.stroke();
   }
+  // Dark Energy Expansion Waves
+  for (const dw of darkWaves) {
+    const sx = w2sx(dw.x), sy = w2sy(dw.y), sr = dw.r * zoom;
+    const fade = clamp(1 - dw.t / dw.life, 0, 1);
+    ctx.strokeStyle = `rgba(195,140,255,${0.55 * fade})`; ctx.lineWidth = Math.max(2, 6 * fade);
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(120,210,255,${0.25 * fade})`; ctx.lineWidth = 14 * fade;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.96, 0, TAU); ctx.stroke();
+  }
   ctx.globalCompositeOperation = 'source-over';
+}
+function drawPlayerTrail() {
+  const p = player; if (!p || p.dead || playerTrail.length < 3) return;
+  const curSpd = Math.hypot(p.vx, p.vy) / Math.max(p.R, 1e-4);
+  if (curSpd < 0.35) return;
+  const strength = clamp((curSpd - 0.3) / 4.2, 0.1, 1);
+  const col = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [255, 175, 100] : p.kind === 'star' ? p.rgb : p.style === 'ice' ? [165, 225, 255] : [185, 205, 235];
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  const n = playerTrail.length;
+  for (let i = 1; i < n; i++) {
+    const f = i / n;
+    const a = playerTrail[i - 1], b = playerTrail[i];
+    const w = Math.max(1.2, p.R * zoom * (0.18 + 0.72 * f) * strength);
+    ctx.strokeStyle = rgbs(col, f * f * 0.34 * strength);
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(w2sx(a.x), w2sy(a.y)); ctx.lineTo(w2sx(b.x), w2sy(b.y)); ctx.stroke();
+  }
+  ctx.restore();
 }
 function trailLine(tr, col, width) {
   const n = tr.length / 2; if (n < 2) return;
@@ -2026,7 +2550,34 @@ function drawExtraEvents(t) {
     }
     ctx.restore();
   }
+  // Dark Energy Expansion Waves
+  for (const dw of darkWaves) {
+    const sx = w2sx(dw.x), sy = w2sy(dw.y), sr = dw.r * zoom;
+    const fade = clamp(1 - dw.t / dw.life, 0, 1);
+    ctx.strokeStyle = `rgba(195,140,255,${0.55 * fade})`; ctx.lineWidth = Math.max(2, 6 * fade);
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(120,210,255,${0.25 * fade})`; ctx.lineWidth = 14 * fade;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.96, 0, TAU); ctx.stroke();
+  }
   ctx.globalCompositeOperation = 'source-over';
+}
+function drawPlayerTrail() {
+  const p = player; if (!p || p.dead || playerTrail.length < 3) return;
+  const curSpd = Math.hypot(p.vx, p.vy) / Math.max(p.R, 1e-4);
+  if (curSpd < 0.35) return;
+  const strength = clamp((curSpd - 0.3) / 4.2, 0.1, 1);
+  const col = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [255, 175, 100] : p.kind === 'star' ? p.rgb : p.style === 'ice' ? [165, 225, 255] : [185, 205, 235];
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  const n = playerTrail.length;
+  for (let i = 1; i < n; i++) {
+    const f = i / n;
+    const a = playerTrail[i - 1], b = playerTrail[i];
+    const w = Math.max(1.2, p.R * zoom * (0.18 + 0.72 * f) * strength);
+    ctx.strokeStyle = rgbs(col, f * f * 0.34 * strength);
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(w2sx(a.x), w2sy(a.y)); ctx.lineTo(w2sx(b.x), w2sy(b.y)); ctx.stroke();
+  }
+  ctx.restore();
 }
 function drawFoils(t) {
   for (const f of foils) {
@@ -2079,7 +2630,34 @@ function drawSatTrails() {
       ctx.stroke();
     }
   }
+  // Dark Energy Expansion Waves
+  for (const dw of darkWaves) {
+    const sx = w2sx(dw.x), sy = w2sy(dw.y), sr = dw.r * zoom;
+    const fade = clamp(1 - dw.t / dw.life, 0, 1);
+    ctx.strokeStyle = `rgba(195,140,255,${0.55 * fade})`; ctx.lineWidth = Math.max(2, 6 * fade);
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(120,210,255,${0.25 * fade})`; ctx.lineWidth = 14 * fade;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.96, 0, TAU); ctx.stroke();
+  }
   ctx.globalCompositeOperation = 'source-over';
+}
+function drawPlayerTrail() {
+  const p = player; if (!p || p.dead || playerTrail.length < 3) return;
+  const curSpd = Math.hypot(p.vx, p.vy) / Math.max(p.R, 1e-4);
+  if (curSpd < 0.35) return;
+  const strength = clamp((curSpd - 0.3) / 4.2, 0.1, 1);
+  const col = overdriveT > 0 ? [120, 250, 255] : p.kind === 'bh' ? [255, 175, 100] : p.kind === 'star' ? p.rgb : p.style === 'ice' ? [165, 225, 255] : [185, 205, 235];
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  const n = playerTrail.length;
+  for (let i = 1; i < n; i++) {
+    const f = i / n;
+    const a = playerTrail[i - 1], b = playerTrail[i];
+    const w = Math.max(1.2, p.R * zoom * (0.18 + 0.72 * f) * strength);
+    ctx.strokeStyle = rgbs(col, f * f * 0.34 * strength);
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(w2sx(a.x), w2sy(a.y)); ctx.lineTo(w2sx(b.x), w2sy(b.y)); ctx.stroke();
+  }
+  ctx.restore();
 }
 function renderWorld(t) {
   const vr = viewRadius(), P = player ? player.m : 1;
@@ -2087,6 +2665,7 @@ function renderWorld(t) {
   for (const b of bodies) if (!b.dead && (b.kind === 'star' || b.kind === 'ns' || b.kind === 'bh')) lights.push(b);
   drawFoils(t);
   drawSatTrails();
+  drawPlayerTrail();
   const vis = [];
   for (const b of bodies) {
     if (b.dead) continue;
@@ -2131,11 +2710,11 @@ function renderWorld(t) {
       if (!isThreatBH && b.m < P * 1.05) continue;
       const d = Math.hypot(b.x - p.x, b.y - p.y); if (d > p.R * 18 + b.R * 6) continue;
       if (isThreatBH) {
-        // Show outer gravity well & inner Event Horizon no-return ring!
-        ctx.strokeStyle = `rgba(195,120,255,${0.55 * clamp(1 - d / (b.R * 12), 0.15, 1)})`;
-        ctx.beginPath(); ctx.arc(b._sx, b._sy, b._sr * 2.55, 0, TAU); ctx.stroke();
-        ctx.strokeStyle = 'rgba(160,100,255,0.22)';
-        ctx.beginPath(); ctx.arc(b._sx, b._sy, b._sr * 7.5, 0, TAU); ctx.stroke();
+        // Show outer Slingshot/Ergosphere ring & inner Event Horizon no-return ring!
+        ctx.strokeStyle = `rgba(210,125,255,${0.62 * clamp(1 - d / (b.R * 12), 0.18, 1)})`;
+        ctx.beginPath(); ctx.arc(b._sx, b._sy, b._sr * 1.85, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(130,220,255,0.28)';
+        ctx.beginPath(); ctx.arc(b._sx, b._sy, b._sr * 6.8, 0, TAU); ctx.stroke();
       } else {
         ctx.strokeStyle = `rgba(255,90,70,${0.45 * (1 - d / (p.R * 18 + b.R * 6))})`;
         ctx.beginPath(); ctx.arc(b._sx, b._sy, b._sr * 1.15 + 5, 0, TAU); ctx.stroke();
@@ -2143,10 +2722,67 @@ function renderWorld(t) {
     }
     ctx.setLineDash([]);
     const psx = p._sx || w2sx(p.x), psy = p._sy || w2sy(p.y);
+    const pr = p.R * zoom * (p.kind === 'bh' ? 1.5 : p.kind === 'star' ? 1.2 : 1.18) + 6;
+    // Roche Limit Tug-of-War visual indicator & tidal tension beam
+    if (rocheDuel && !rocheDuel.host.dead) {
+      const h = rocheDuel.host, hx = w2sx(h.x), hy = w2sy(h.y);
+      ctx.save(); ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = rocheDuel.inside ? 'rgba(255,95,70,0.75)' : 'rgba(255,195,95,0.52)';
+      ctx.lineWidth = rocheDuel.inside ? 2 : 1.4;
+      ctx.beginPath(); ctx.arc(hx, hy, rocheDuel.roche * zoom, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = rocheDuel.inside ? 'rgba(255,115,65,0.55)' : 'rgba(255,195,110,0.32)';
+      ctx.lineWidth = Math.max(2, pr * 0.22);
+      ctx.beginPath(); ctx.moveTo(psx, psy); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.restore();
+    }
+    // Black Hole Gravitational Slingshot Tangent Guide + Charge Arc!
+    if (bhPullInfo && !bhPullInfo.bh.dead) {
+      const bh = bhPullInfo.bh, bx = w2sx(bh.x), by = w2sy(bh.y);
+      const dx = psx - bx, dy = psy - by, d = Math.hypot(dx, dy) || 1;
+      const tx = -dy / d * bhPullInfo.tangSign, ty = dx / d * bhPullInfo.tangSign;
+      const arrowL = Math.max(52, pr * 2.4);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(110,248,255,0.85)'; ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(psx, psy); ctx.lineTo(psx + tx * arrowL, psy + ty * arrowL); ctx.stroke();
+      ctx.setLineDash([]);
+      // Arrowhead along tangential slingshot path
+      const ax = psx + tx * arrowL, ay = psy + ty * arrowL, ang = Math.atan2(ty, tx);
+      ctx.fillStyle = '#7ff8ff'; ctx.beginPath(); ctx.moveTo(ax, ay);
+      ctx.lineTo(ax - Math.cos(ang - 0.45) * 11, ay - Math.sin(ang - 0.45) * 11);
+      ctx.lineTo(ax - Math.cos(ang + 0.45) * 11, ay - Math.sin(ang + 0.45) * 11); ctx.closePath(); ctx.fill();
+      if (bhPullInfo.charge > 0.01) {
+        ctx.strokeStyle = '#7ff8ff'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(psx, psy, pr + 8, -Math.PI / 2, -Math.PI / 2 + TAU * bhPullInfo.charge); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // Magnetosphere trait dipole field lines
+    if (hasTrait('magnetosphere')) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(105,220,255,0.28)'; ctx.lineWidth = 1.2;
+      for (const s of [1, -1]) {
+        ctx.beginPath(); ctx.ellipse(psx + s * pr * 0.55, psy, pr * 0.72, pr * 1.12, 0, 0, TAU); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // Cosmic Web dynamic dark-matter filaments connecting player to nearby massive nodes (stages 20-21)
+    if (p.kind === 'bh' && p.stage >= 7) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (const b of vis) {
+        if (b === p || b.m < p.m * 0.04) continue;
+        const g = ctx.createLinearGradient(psx, psy, b._sx, b._sy);
+        g.addColorStop(0, 'rgba(165,225,255,0.34)'); g.addColorStop(1, 'rgba(180,130,255,0.08)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(psx, psy); ctx.lineTo(b._sx, b._sy); ctx.stroke();
+      }
+      ctx.restore();
+    }
     const a = Math.min(0.45, 0.16 + (p.invuln > 0 ? 0.3 * Math.abs(Math.sin(t * 8)) : 0));
     ctx.strokeStyle = overdriveT > 0 ? `rgba(110,255,245,${0.6 + 0.3 * Math.sin(t * 10)})` : `rgba(140,220,255,${a})`;
     ctx.lineWidth = overdriveT > 0 ? 2 : 1;
-    const pr = p.R * zoom * (p.kind === 'bh' ? 1.5 : p.kind === 'star' ? 1.2 : 1.18) + 6;
     ctx.beginPath(); ctx.arc(psx, psy, pr, t * 0.6, t * 0.6 + Math.PI * 0.7); ctx.stroke();
     ctx.beginPath(); ctx.arc(psx, psy, pr, t * 0.6 + Math.PI, t * 0.6 + Math.PI * 1.7); ctx.stroke();
   }
@@ -2341,35 +2977,52 @@ const AudioSys = {
   },
   src(buf) { const s = this.ctx.createBufferSource(); s.buffer = buf || this.noise; s.loop = true; return s; },
   env(g, t, a, peak, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); },
-  impact(size, pan = 0, vol = 1) {
+  impact(size, pan = 0, vol = 1, scale = 0.45) {
     if (!this.ctx || vol < 0.02) return; const c = this.ctx, now = c.currentTime;
     if (now - this.lastImpact < 0.06 && size < 0.7) return; this.lastImpact = now;
-    const out = this.out(pan, 0.3 + size * 0.5, vol), dur = 0.7 + size * 3.2;
-    const n = this.src(), lp = c.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(500 + size * 4000, now); lp.frequency.exponentialRampToValueAtTime(45, now + dur); lp.Q.value = 0.8;
-    const ng = c.createGain(); this.env(ng, now, 0.006, 0.45 + size * 0.6, dur);
-    n.connect(lp); lp.connect(ng); ng.connect(out); n.start(now, Math.random()); n.stop(now + dur + 0.1);
+    // Mass-scaled celestial acoustics: tiny rocks = light crisp clack; planets/stars/BHs = deep seismic low-frequency boom (NO firecracker crack!)
+    const sc = clamp(scale, 0, 1);
+    const out = this.out(pan, 0.25 + sc * 0.65, vol);
+    const dur = 0.32 + sc * 2.2 + size * (0.9 + sc * 1.8);
+    // 1. Deep fundamental seismic sub-bass thud (lower frequency as celestial mass grows!)
+    const fStart = lerp(180, 44, sc) + (1 - size) * lerp(70, 14, sc);
+    const fEnd = lerp(52, 16, sc);
     const o = c.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(70 + (1 - size) * 90, now); o.frequency.exponentialRampToValueAtTime(20, now + dur * 0.7);
-    const og = c.createGain(); this.env(og, now, 0.01, 0.4 + size * 1.0, dur * 0.85);
+    o.frequency.setValueAtTime(fStart, now); o.frequency.exponentialRampToValueAtTime(fEnd, now + dur * 0.75);
+    const og = c.createGain(); this.env(og, now, 0.012 + sc * 0.025, (0.35 + size * 0.95) * (0.55 + sc * 0.65), dur * 0.9);
     o.connect(og); og.connect(out); o.start(now); o.stop(now + dur);
-    if (size > 0.35) {
-      const n2 = this.src(), hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
-      const g2 = c.createGain(); this.env(g2, now, 0.002, 0.55 * size, 0.35);
-      n2.connect(hp); hp.connect(g2); g2.connect(out); n2.start(now, Math.random()); n2.stop(now + 0.4);
+    // 2. Warm second harmonic body resonance for planets / stars / BHs
+    if (sc >= 0.2) {
+      const o2 = c.createOscillator(); o2.type = 'triangle';
+      o2.frequency.setValueAtTime(fStart * 1.5, now); o2.frequency.exponentialRampToValueAtTime(fEnd * 1.25, now + dur * 0.6);
+      const lp2 = c.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = lerp(420, 110, sc);
+      const g2 = c.createGain(); this.env(g2, now, 0.02 + sc * 0.03, 0.38 * size * sc, dur * 0.75);
+      o2.connect(lp2); lp2.connect(g2); g2.connect(out); o2.start(now); o2.stop(now + dur * 0.8);
     }
-    if (size > 0.6) {
-      const n3 = this.src(this.brown), lp3 = c.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = 160;
-      const g3 = c.createGain(); g3.gain.setValueAtTime(0.0001, now); g3.gain.exponentialRampToValueAtTime(0.9 * size, now + 0.3); g3.gain.exponentialRampToValueAtTime(0.0001, now + 5 * size);
-      n3.connect(lp3); lp3.connect(g3); g3.connect(out); n3.start(now, Math.random()); n3.stop(now + 5.2);
+    // 3. Textured rumble: crisp mineral crunch ONLY for tiny asteroids; deep brown-noise tectonic thunder for planets/stars/BHs
+    const n = this.src(sc < 0.22 ? this.noise : this.brown);
+    const flt = c.createBiquadFilter();
+    if (sc < 0.22) {
+      flt.type = 'bandpass'; flt.Q.value = 1.4;
+      flt.frequency.setValueAtTime(1250 - sc * 2500, now); flt.frequency.exponentialRampToValueAtTime(320, now + 0.22);
+      const ng = c.createGain(); this.env(ng, now, 0.004, 0.26 * (0.4 + size * 0.6), 0.26);
+      n.connect(flt); flt.connect(ng); ng.connect(out); n.start(now, Math.random()); n.stop(now + 0.3);
+    } else {
+      flt.type = 'lowpass'; flt.Q.value = 0.7;
+      flt.frequency.setValueAtTime(lerp(360, 135, sc), now); flt.frequency.exponentialRampToValueAtTime(34, now + dur);
+      const ng = c.createGain(); this.env(ng, now, 0.025 + sc * 0.04, (0.55 + size * 0.65) * (0.7 + sc * 0.45), dur);
+      n.connect(flt); flt.connect(ng); ng.connect(out); n.start(now, Math.random()); n.stop(now + dur + 0.12);
     }
   },
-  blip(combo = 0) {
-    if (!this.ctx) return; const c = this.ctx, now = c.currentTime; if (now - this.lastBlip < 0.035) return; this.lastBlip = now;
+  blip(combo = 0, scale = 0.2) {
+    if (!this.ctx) return; const c = this.ctx, now = c.currentTime; if (now - this.lastBlip < 0.038) return; this.lastBlip = now;
     const sc = [0, 2, 4, 7, 9], i = combo % 15, note = 69 + sc[i % 5] + 12 * Math.floor(i / 5);
-    const f = 440 * Math.pow(2, (note - 69) / 12) * (player && player.kind === 'bh' ? 0.5 : 1);
-    const out = this.out(rand(-0.3, 0.3), 0.35, 0.09), o = c.createOscillator(), g = c.createGain();
-    o.type = 'triangle'; o.frequency.value = f; this.env(g, now, 0.004, 1, 0.22); o.connect(g); g.connect(out); o.start(now); o.stop(now + 0.25);
+    const pScale = player ? scaleOf(player) : scale;
+    const pitchMul = lerp(1.0, 0.38, pScale);
+    const f = 440 * Math.pow(2, (note - 69) / 12) * pitchMul;
+    const out = this.out(rand(-0.3, 0.3), 0.38, 0.085), o = c.createOscillator(), g = c.createGain();
+    o.type = pScale > 0.55 ? 'sine' : 'triangle'; o.frequency.value = f; this.env(g, now, 0.006, 1, 0.24 + pScale * 0.15);
+    o.connect(g); g.connect(out); o.start(now); o.stop(now + 0.42);
   },
   levelUp() {
     if (!this.ctx) return; const c = this.ctx, now = c.currentTime, notes = [60, 64, 67, 71, 74, 79, 83, 86];
@@ -2456,21 +3109,30 @@ const AudioSys = {
     bp.frequency.setValueAtTime(2400, now); bp.frequency.exponentialRampToValueAtTime(280, now + 2.0);
     const g = c.createGain(); this.env(g, now, 0.04, 0.9, 2.2); n.connect(bp); bp.connect(g); g.connect(out); n.start(now); n.stop(now + 2.3);
   },
+  gwChirp() {
+    if (!this.ctx) return; const c = this.ctx, now = c.currentTime, out = this.out(0, 0.8, 0.35);
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(42, now); o.frequency.exponentialRampToValueAtTime(340, now + 0.45);
+    this.env(g, now, 0.06, 0.9, 0.52); o.connect(g); g.connect(out); o.start(now); o.stop(now + 0.56);
+  },
   bhFall() {
-    if (!this.ctx) return; const c = this.ctx, now = c.currentTime, out = this.out(0, 1, 0.65);
-    // Gravitational-wave chirp + deepening abyssal sub-bass time dilation
+    if (!this.ctx) return; const c = this.ctx, now = c.currentTime, out = this.out(0, 1, 0.6);
+    // Extended 11s haunting Hans Zimmer / Three-Body cosmic time-dilation soundscape
     const o1 = c.createOscillator(), g1 = c.createGain(); o1.type = 'sine';
-    o1.frequency.setValueAtTime(140, now); o1.frequency.exponentialRampToValueAtTime(24, now + 4.3);
-    g1.gain.setValueAtTime(0.0001, now); g1.gain.exponentialRampToValueAtTime(0.95, now + 1.5); g1.gain.exponentialRampToValueAtTime(0.0001, now + 4.7);
-    o1.connect(g1); g1.connect(out); o1.start(now); o1.stop(now + 4.8);
-    // Blueshifted high harmonic shriek at event horizon crossing
-    const o2 = c.createOscillator(), g2 = c.createGain(); o2.type = 'triangle';
-    o2.frequency.setValueAtTime(240, now + 1.4); o2.frequency.exponentialRampToValueAtTime(2800, now + 4.1);
-    g2.gain.setValueAtTime(0.0001, now + 1.4); g2.gain.exponentialRampToValueAtTime(0.24, now + 3.6); g2.gain.exponentialRampToValueAtTime(0.0001, now + 4.3);
-    o2.connect(g2); g2.connect(out); o2.start(now + 1.4); o2.stop(now + 4.4);
+    o1.frequency.setValueAtTime(110, now); o1.frequency.exponentialRampToValueAtTime(22, now + 10.2);
+    g1.gain.setValueAtTime(0.0001, now); g1.gain.exponentialRampToValueAtTime(0.9, now + 2.2); g1.gain.exponentialRampToValueAtTime(0.0001, now + 10.9);
+    o1.connect(g1); g1.connect(out); o1.start(now); o1.stop(now + 11.0);
+    // Organ-like cosmic farewell chord swelling as external epochs race by
+    [110, 165, 220, 261.6].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(180, now + 1.8); lp.frequency.exponentialRampToValueAtTime(1100, now + 6.5); lp.frequency.exponentialRampToValueAtTime(120, now + 10.4);
+      g.gain.setValueAtTime(0.0001, now + 1.8); g.gain.exponentialRampToValueAtTime(0.11, now + 4.8 + i * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, now + 10.6);
+      o.connect(lp); lp.connect(g); g.connect(out); o.start(now + 1.8); o.stop(now + 10.8);
+    });
     const n = this.src(this.brown), lp = c.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(520, now); lp.frequency.exponentialRampToValueAtTime(55, now + 4.3);
-    const ng = c.createGain(); this.env(ng, now, 0.4, 0.85, 4.5); n.connect(lp); lp.connect(ng); ng.connect(out); n.start(now); n.stop(now + 4.6);
+    lp.frequency.setValueAtTime(360, now); lp.frequency.exponentialRampToValueAtTime(48, now + 10.4);
+    const ng = c.createGain(); this.env(ng, now, 0.8, 0.72, 10.6); n.connect(lp); lp.connect(ng); ng.connect(out); n.start(now); n.stop(now + 10.8);
   },
   startAmbient() {
     const c = this.ctx, now = c.currentTime;
@@ -2510,6 +3172,7 @@ const AudioSys = {
 function enableTouchUI() { document.body.classList.add('touch-ui'); }
 addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
 addEventListener('mousedown', (e) => {
+  if (state === 'bhfall' && bhFall && bhFall.t > 3.5) { bhFall.t = bhFall.dur; return; }
   if (e.button === 0 && e.target === cvs) mouse.down = true;
   if (e.button === 2 && state === 'play') captureSatellites();
   AudioSys.init();
@@ -2520,6 +3183,7 @@ addEventListener('contextmenu', (e) => e.preventDefault());
 // Virtual joystick on canvas for iOS / mobile
 cvs.addEventListener('touchstart', (e) => {
   e.preventDefault(); enableTouchUI(); AudioSys.init(); mouse.active = false;
+  if (state === 'bhfall' && bhFall && bhFall.t > 3.5) { bhFall.t = bhFall.dur; return; }
   for (const t of e.changedTouches) {
     if (joy.id === null) {
       joy.id = t.identifier; joy.ox = t.clientX; joy.oy = t.clientY;
@@ -2614,6 +3278,7 @@ function frame(now) {
   texBudget = 3;
   if (state === 'intro') updateIntro(dtReal);
   if (state === 'bhfall') updateBHFall(dtReal);
+  if (state === 'tidalBreakup') updateTidalBreakup(dtReal);
   if (state === 'play' || state === 'dead') {
     if (state === 'play') playTime += dt;
     gameTime += dt;
@@ -2653,6 +3318,9 @@ function frame(now) {
   } else if (state === 'bhfall') {
     drawBHFall(realTime);
     postFX();
+  } else if (state === 'tidalBreakup') {
+    drawTidalBreakup(realTime);
+    postFX();
   } else {
     drawBackground(1);
     renderWorld(realTime);
@@ -2668,5 +3336,5 @@ function frame(now) {
 genBackground();
 if (QS.get('skip')) { newGame(); }
 requestAnimationFrame(frame);
-window.__game = { get player() { return player; }, get bodies() { return bodies; }, get frags() { return frags; }, startDroplet, startFoil, spawnFleet, photoidStrike, startMeteorStorm, startKilonova, startGRB, spawnWhiteHole, captureSatellites, startBHFall };
+window.__game = { get player() { return player; }, get bodies() { return bodies; }, get frags() { return frags; }, startDroplet, startFoil, spawnFleet, photoidStrike, startMeteorStorm, startKilonova, startGRB, spawnWhiteHole, startDarkEnergyWave, captureSatellites, startBHFall, startTidalBreakup, awardTrait };
 })();

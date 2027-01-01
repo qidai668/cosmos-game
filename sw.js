@@ -1,8 +1,8 @@
-const CACHE_NAME = 'cosmic-ascension-v2';
+const CACHE_NAME = 'cosmic-ascension-v3';
 const ASSETS = [
   './',
   './index.html',
-  './game.js?v=2',
+  './game.js?v=3',
   './manifest.json',
   './icon-180.png',
   './icon-512.png'

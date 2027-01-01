@@ -53,6 +53,12 @@
   }
   .bar.energy > div { background: linear-gradient(90deg, #2bd2ff, #7affd4); }
   #nextText { font-size: 11.5px; color: rgba(205, 222, 255, 0.8); margin-top: 6px; }
+  #traitRow { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .traitPill {
+    font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: 999px;
+    background: rgba(110, 185, 255, 0.16); border: 1px solid rgba(155, 215, 255, 0.34);
+    color: #e9f5ff; white-space: nowrap;
+  }
 
   #factPanel { position: absolute; left: calc(18px + var(--sal)); bottom: calc(48px + var(--sab)); width: 370px; pointer-events: auto; }
   #factText { font-size: 12.5px; line-height: 1.68; color: rgba(232, 240, 255, 0.9); }
@@ -205,6 +211,8 @@
     #equivText { font-size: 11px; min-height: 14px; }
     .bar { height: 4px; margin-top: 6px; }
     #nextText { font-size: 10.5px; margin-top: 4px; }
+    #traitRow { gap: 4px; margin-top: 5px; }
+    .traitPill { font-size: 9.5px; padding: 1.5px 6px; }
 
     #rightPanel { right: calc(10px + var(--sar)); top: calc(10px + var(--sat)); width: 116px; gap: 6px; }
     #minimapWrap { width: 102px; height: 102px; }
@@ -245,6 +253,7 @@
     <div id="equivText"></div>
     <div class="bar"><div id="progFill"></div></div>
     <div id="nextText"></div>
+    <div id="traitRow"></div>
   </div>
 
   <div id="factPanel" class="panel">
@@ -315,7 +324,7 @@
   <button class="btn" id="restartBtn">重新开始 · 新的宇宙</button>
 </div>
 
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
